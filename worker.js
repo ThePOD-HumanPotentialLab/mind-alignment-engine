@@ -258,6 +258,10 @@ async function routeDaddy(request, env, url) {
       (request.method === "GET" || request.method === "HEAD")) {   // old links keep working
     return Response.redirect("https://" + POD_HOST + url.pathname + url.search, 301);
   }
+  // The Mind Alignment Index moved from "/" to "/mind-alignment"; old shared links (/?ref=...) follow it
+  if (url.pathname === "/" && url.searchParams.has("ref")) {
+    return Response.redirect(url.origin + "/mind-alignment" + url.search, 302);
+  }
   return null;
 }
 export default {
