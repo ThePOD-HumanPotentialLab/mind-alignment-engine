@@ -288,7 +288,12 @@ export default {
       return json({ success: false, error: "Not found." }, 404);
     }
 
-    const res = await env.ASSETS.fetch(request);
+    let res = await env.ASSETS.fetch(request);
+    // Share images may be fetched by other sites (e.g. the Selar store)
+    if (url.pathname.startsWith("/share/")) {
+      res = new Response(res.body, res);
+      res.headers.set("Access-Control-Allow-Origin", "*");
+    }
     // Keep preview and staging hosts out of search engines; only the real domains are indexed
     if (url.hostname !== POD_HOST && url.hostname !== DADDY_HOST) {
       const r = new Response(res.body, res);
