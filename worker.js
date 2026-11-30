@@ -288,6 +288,13 @@ export default {
       return json({ success: false, error: "Not found." }, 404);
     }
 
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    // Keep preview and staging hosts out of search engines; only the real domains are indexed
+    if (url.hostname !== POD_HOST && url.hostname !== DADDY_HOST) {
+      const r = new Response(res.body, res);
+      r.headers.set("X-Robots-Tag", "noindex, nofollow");
+      return r;
+    }
+    return res;
   }
 };
