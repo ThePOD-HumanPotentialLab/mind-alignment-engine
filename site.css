@@ -142,3 +142,31 @@ html.night .sitefoot img{filter:brightness(0) invert(.9)}
 .sitefoot .legal{margin-top:30px;font-size:12px}
 @media(max-width:820px){.sitefoot .cols{grid-template-columns:1fr 1fr}}
 .draft-flag{display:inline-block;font:600 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;background:#fff3cd;color:#7a5c00;border-radius:6px;padding:2px 6px;vertical-align:middle;margin-left:6px}
+
+/* v2 additions */
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;z-index:50;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+.promise{font-family:var(--serif-display);font-size:clamp(20px,2.2vw,24px);color:var(--gold-text);margin:-4px 0 22px;font-style:italic}
+.journey6{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;counter-reset:j;padding:0}
+.journey6 li{counter-increment:j;border-top:2px solid #d7b57b;padding-top:14px}
+.journey6 li::before{content:counter(j,decimal-leading-zero);display:block;font:600 12px var(--sans);letter-spacing:.16em;color:#d7b57b;margin-bottom:6px}
+.journey6 b{display:block;font-family:var(--serif-display);font-size:26px;font-weight:600;color:#f3eee2}
+.journey6 span{font-size:14px;color:#cfc8b6;line-height:1.45}
+@media(max-width:900px){.journey6{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.journey6{grid-template-columns:1fr 1fr}}
+a.tile.prod{text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+a.tile.prod:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(20,37,74,.12)}
+.tile .more{margin-top:auto;padding-top:10px;font-weight:600;color:var(--gold-text);font-size:14px}
+.logos-text{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0}
+.logos-text li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;background:var(--card)}
+.dims{list-style:none;padding:0;columns:2;column-gap:18px}
+.dims li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;break-inside:avoid}
+.cat-head{display:flex;gap:16px;align-items:center;margin-bottom:22px}
+.cat-head .num{margin:0;font-size:56px}
+.cat-head h2{margin:0}
+.hour{list-style:none;padding:0;margin:0;counter-reset:h}
+.hour li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.hour li:last-child{border-bottom:0}
+.hour b{font-family:var(--serif-display);font-size:22px;color:var(--ink);font-weight:600}
+.hour span{font:600 13px var(--sans);color:var(--gold-text);white-space:nowrap}
+.hour p{grid-column:1/-1;margin:0;font-size:15px}
