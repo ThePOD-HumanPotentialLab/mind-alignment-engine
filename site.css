@@ -299,3 +299,8 @@ a.shopcard:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(20,37,74
 .pullband{text-align:center}
 .pull{font-family:var(--serif-display)!important;font-style:italic;font-size:clamp(26px,3.2vw,40px)!important;line-height:1.25!important;color:var(--ink)!important;max-width:900px;margin:0 auto!important}
 .pull-by{margin-top:18px!important;font:600 12px var(--sans)!important;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-text)!important}
+.dhero-art .ph-badge{max-width:250px;gap:6px}
+.dhero-art .ph-badge em{font-family:var(--serif-display);font-style:italic;font-size:17px;letter-spacing:0;text-transform:none;color:#f3eee2;line-height:1.25;margin-bottom:4px;font-weight:500}
+.dhero-art .ph-badge span{color:#f3eee2!important}
+.dhero-art .ph-badge span::first-letter{color:#d7b57b}
+.dhero-art .ph-badge{right:-8px;bottom:4%}@media(max-width:900px){.dhero-art .ph-badge{right:0}}
