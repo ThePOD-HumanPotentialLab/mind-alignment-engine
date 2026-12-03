@@ -258,6 +258,18 @@ async function routeDaddy(request, env, url) {
       (request.method === "GET" || request.method === "HEAD")) {   // old links keep working
     return Response.redirect("https://" + POD_HOST + url.pathname + url.search, 301);
   }
+  // "Start Here" became "Discover"
+  if (url.pathname === "/start" || url.pathname === "/start.html") {
+    return Response.redirect(url.origin + "/discover", 301);
+  }
+  // The 2027 Blueprint did not hold; its page now points to MAHPP (the admin page and API stay)
+  if (url.pathname === "/blueprint" || url.pathname === "/blueprint.html") {
+    return Response.redirect(url.origin + "/mahpp", 302);
+  }
+  // The Mind Alignment Index moved from "/" to "/mind-alignment"; old shared links (/?ref=...) follow it
+  if (url.pathname === "/" && url.searchParams.has("ref")) {
+    return Response.redirect(url.origin + "/mind-alignment" + url.search, 302);
+  }
   return null;
 }
 export default {
@@ -284,6 +296,18 @@ export default {
       return json({ success: false, error: "Not found." }, 404);
     }
 
-    return env.ASSETS.fetch(request);
+    let res = await env.ASSETS.fetch(request);
+    // Share images may be fetched by other sites (e.g. the Selar store)
+    if (url.pathname.startsWith("/share/")) {
+      res = new Response(res.body, res);
+      res.headers.set("Access-Control-Allow-Origin", "*");
+    }
+    // Keep preview and staging hosts out of search engines; only the real domains are indexed
+    if (url.hostname !== POD_HOST && url.hostname !== DADDY_HOST) {
+      const r = new Response(res.body, res);
+      r.headers.set("X-Robots-Tag", "noindex, nofollow");
+      return r;
+    }
+    return res;
   }
 };

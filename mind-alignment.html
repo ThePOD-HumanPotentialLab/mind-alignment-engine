@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mind Alignment Index | The POD Human Potential Lab</title>
+<meta name="description" content="A free 12-minute assessment of how you think, choose and act, across eight dimensions. See your strongest and weakest areas, the pattern shaping your results, and start a free 7-Day Mind Reset.">
+<link rel="canonical" href="https://thepodafrica.com/mind-alignment">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The POD Human Potential Lab">
+<meta property="og:title" content="Mind Alignment Index: find the one pattern holding your progress back">
+<meta property="og:description" content="A free 12-minute assessment of how you think, choose and act, across eight dimensions. See your strongest and weakest areas, the pattern shaping your results, and start a free 7-Day Mind Reset.">
+<meta property="og:url" content="https://thepodafrica.com/mind-alignment">
+<meta property="og:image" content="https://thepodafrica.com/share/mai-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Mind Alignment Index: a flower whose eight petals are the eight dimensions of how you think, choose and act.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mind Alignment Index: find the one pattern holding your progress back">
+<meta name="twitter:description" content="A free 12-minute assessment of how you think, choose and act, across eight dimensions. See your strongest and weakest areas, the pattern shaping your results, and start a free 7-Day Mind Reset.">
+<meta name="twitter:image" content="https://thepodafrica.com/share/mai-preview.png">
+<meta name="theme-color" content="#f8f4ea">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/garden.css">
+<script>(function(){var h=new Date().getHours();if(h>=18||h<5)document.documentElement.classList.add("night")})();</script>
+<script src="/garden-art.js"></script>
+<style>
+.screen{padding:4px 0 10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.pills span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--sage-text);background:var(--card)}
+.progress-wrap{display:flex;align-items:flex-end;gap:12px;margin-bottom:24px}
+.progress-wrap .grow{flex:1}
+.progress-info{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:8px}
+.progress{height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:var(--sage);transition:width .5s ease}
+.question-number{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-text);font-weight:600;margin-bottom:10px}
+.question{font-family:var(--serif-display);font-weight:500;font-size:clamp(27px,6.5vw,36px);line-height:1.2;color:var(--ink);margin-bottom:22px}
+.options{display:grid;gap:10px}
+.option{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);cursor:pointer;font:16px/1.5 var(--sans);text-align:left;min-height:56px;transition:border-color .25s,background .25s,transform .25s}
+@media (hover:hover) and (pointer:fine){.option:hover{border-color:var(--gold)}}
+.option.selected{border-color:var(--gold);background:var(--reply);box-shadow:inset 3px 0 0 var(--gold)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.score-line{font-size:14px;color:var(--muted);margin:-4px 0 6px}
+.score-line strong{font-family:var(--serif-display);font-size:22px;color:var(--ink);font-weight:600}
+.pattern h3{margin-top:0}
+.pattern p{margin-bottom:10px}
+.dimension{border-top:1px solid var(--line)}
+.dimension:last-child{border-bottom:1px solid var(--line)}
+.dimension summary{list-style:none;cursor:pointer;padding:14px 2px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;min-height:56px}
+.dimension summary::-webkit-details-marker{display:none}
+.dimension .name{font-family:var(--serif-display);font-size:21px;color:var(--ink)}
+.dimension .val{font-weight:600;color:var(--ink)}
+.dimension-bar{grid-column:1 / -1;height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+.dimension-fill{height:100%;background:var(--sage)}
+.dimension.low .dimension-fill{background:var(--gold)}
+.dimension-meta{grid-column:1 / -1;color:var(--muted);font-size:12px}
+.dimension-insight{padding:0 2px 16px;color:var(--text);font-family:var(--serif);font-size:18px;line-height:1.6;white-space:pre-line}
+.dimension[open]{background:linear-gradient(var(--panel),transparent)}
+#flower .petal:focus{outline:none}
+#flower .petal:focus path:first-child,#flower .petal:hover path:first-child{stroke-width:2.4}
+.gets{list-style:none;margin:4px 0 18px}
+.gets li{position:relative;padding-left:22px;margin-bottom:8px}
+.gets li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--gold-soft);border:1px solid var(--gold)}
+.milestone{font-family:var(--serif);font-style:italic;color:var(--sage-text);font-size:17px;margin:-8px 0 16px;min-height:0}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin:2px 0 14px;line-height:1.5}
+.consent input{width:20px;height:20px;margin:2px 0 0;flex:none}
+@media(max-width:600px){.nav{flex-direction:column-reverse}.nav .btn{width:100%}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/"><img class="logo-day" src="/brand/logo-horizontal.png" alt="The POD Human Potential Lab"><img class="logo-night" src="/brand/logo-horizontal-cream.png" alt="The POD Human Potential Lab"></a><div class="context">Mind Alignment Index</div></header>
+<main class="wrap">
+
+<section id="intro" class="screen fade">
+  <div data-art="seed" style="min-height:150px"></div>
+  <div class="eyebrow center">The Mind Alignment Index</div>
+  <h1 class="center">See what is growing in the garden of your mind.</h1>
+  <p class="lead center">Find the one pattern holding your progress back. Free, in about 12 minutes.</p>
+  <div class="card">
+    <div class="label" style="margin-top:0">What you will receive</div>
+    <ul class="gets">
+      <li>Your strongest and weakest areas, across eight dimensions of how you think, choose and act.</li>
+      <li>The pattern shaping your results right now.</li>
+      <li>A free 7-day plan to begin changing it.</li>
+    </ul>
+    <p>There are no perfect answers. Choose the response that most closely describes how you <em>usually</em> operate, not how you think you should.</p>
+    <div id="resumeBox" class="panel hidden" style="margin:0 0 14px"><p style="margin-bottom:10px" id="resumeText"></p><div class="row" style="margin-top:0"><button class="btn" onclick="resumeAssessment()">Continue where I left off</button><button class="link" onclick="startAssessment()">Start again</button></div></div>
+    <button class="btn" id="beginBtn" onclick="startAssessment()">Begin the assessment <span aria-hidden="true">→</span></button>
+    <p class="small" style="margin-top:14px">32 questions · about 12 minutes · free · your answers are saved as you go</p>
+    <p class="small hidden" id="resetWeekNote" style="margin-top:4px">Then join the shared 7-Day Mind Reset week, starting Monday 16 November.</p>
+  </div>
+  <p class="notice">Your result is a developmental indicator based on the current POD scoring model. It is not a clinical diagnosis or a measure of your worth or potential.</p>
+</section>
+
+<section id="assessment" class="screen hidden">
+  <div class="card">
+    <div class="progress-wrap"><div id="stemArt" aria-hidden="true"></div><div class="grow"><div class="progress-info"><span id="progressText">Question 1 of 32</span><span id="percent">0%</span></div><div class="progress"><div id="progressBar" class="progress-bar"></div></div></div></div>
+    <p class="milestone" id="milestone" aria-live="polite"></p><div id="questionNumber" class="question-number"></div><div id="questionText" class="question"></div><div id="options" class="options"></div>
+    <div class="nav"><button class="btn ghost" onclick="previousQuestion()">← Back</button><button id="nextButton" class="btn" onclick="nextQuestion()" disabled>Continue →</button></div>
+  </div>
+</section>
+
+<section id="results" class="screen hidden">
+  <div id="rushed" class="panel hidden" role="status" style="margin-bottom:18px"><strong>Your answers look rushed.</strong> For a result you can rely on, take the assessment again, slowly. <button class="link" onclick="retake()">Retake the assessment</button></div>
+  <div class="eyebrow center">Your Mind Alignment Profile</div>
+  <h2 class="center">Your garden today</h2>
+  <p class="lead center" style="font-size:19px">Each petal is one of your eight dimensions. The longer the petal, the stronger it grows. Petals in gold are below your own average: that is where your attention will do the most good.</p>
+  <div id="flower"></div>
+  <p class="score-line center">Your Mind Alignment Index: <strong id="overallScore">0</strong> out of 100</p>
+  <div id="summary" class="center"></div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="pattern"><div class="label" style="color:var(--gold-text);margin-top:0">Your primary pattern</div><h3 id="primaryPatternTitle"></h3><p id="primaryPatternText"></p><p id="primaryPatternPractice"></p>
+      <div class="reply hidden" id="youSaid" style="margin:4px 0 16px"><div class="label">You told us</div><div id="youSaidText"></div></div>
+      <p><strong>Your first move, before tonight:</strong> <span id="firstMove"></span></p>
+    </div>
+    <div id="secondaryPattern" class="pattern hidden"><div class="ornament"></div><div class="label" style="color:var(--gold-text);margin-top:0">Secondary pattern</div><h3 id="secondaryPatternTitle"></h3><p id="secondaryPatternText"></p><p id="secondaryPatternPractice"></p></div>
+    <div id="prescriptionBox">
+      <div class="ornament"></div>
+      <div class="label" style="margin-top:0">Your next step</div>
+      <h3>Start your free 7-Day Mind Reset</h3>
+      <p id="prescriptionFocus"></p>
+      <p class="small">About ten minutes in the morning and five at night, for seven days. It begins the moment you start.</p>
+      <p class="small"><em>The Reset draws on The POD's conviction that God governs this world by laws, and that the laws of the mind are among them. People of every faith, and of none, are welcome.</em></p>
+      <div class="capture">
+        <input id="name" type="text" placeholder="Your name" autocomplete="name" maxlength="100">
+        <input id="email" type="email" placeholder="Your email address" autocomplete="email" maxlength="200">
+        <input id="whatsapp" type="tel" placeholder="WhatsApp number (optional)" autocomplete="tel" maxlength="20">
+        <label class="consent"><input type="checkbox" id="consent"><span>I agree that The POD Human Potential Lab may keep my result and details to support my development and contact me about it, as set out in the <a href="/privacy" target="_blank" rel="noopener">privacy notice</a>.</span></label>
+        <button class="btn" id="startResetBtn" onclick="startReset()">Start my free Reset <span aria-hidden="true">→</span></button>
+        <p style="margin:6px 0 0"><button class="link" id="saveOnlyBtn" onclick="saveOnly()">Only save my result</button></p>
+        <p id="leadMessage" class="msg" aria-live="polite"></p>
+      </div>
+      <details class="more" open><summary>The practice, and how you will know it is working</summary>
+        <p><strong>Try this</strong><br><span id="prescriptionPractice"></span></p>
+        <p><strong>You will know it is working when</strong><br><span id="prescriptionSuccess"></span></p>
+        <p class="small"><strong>7-day measure:</strong> <span id="prescriptionMetric"></span></p>
+      </details>
+      <p class="small" id="afterReset"></p>
+      <p class="small" id="prescriptionFooter"></p>
+    </div>
+  </div>
+
+  <div class="center" style="margin:20px 0 6px"><a class="btn ghost" id="shareBtn" target="_blank" rel="noopener">Share my result on WhatsApp</a></div>
+
+  <div class="label" style="margin-top:30px">Your eight dimensions</div>
+  <p class="small" style="margin-bottom:8px">Tap a petal above, or a dimension below, to read what it means for you.</p>
+  <div id="dimensions" class="dimensions"></div>
+  <p class="notice">This is an early version of the Mind Alignment Index. The patterns above describe relationships within your own answers. They are developmental interpretations, not diagnoses, and not a measure of your worth or potential.</p>
+</section>
+</main>
+<footer class="site-footer"><img src="/brand/logo-full.png" alt="The POD Human Potential Lab, POD Consulting Ltd">© The POD Human Potential Lab · Mind Alignment Index</footer>
+
+<script src="/pod-prescription-engine-v1.js"></script>
+<script src="/pod-prescription-data-v2-mahpp.js"></script>
+  <script>
+const ASSESSMENT_VERSION = "2.1";
+const dimensions = ["Thought","Identity","Emotional Regulation","Intentionality","Ownership","Execution","Relational Alignment","Potential / Growth Orientation"];
+const questions = [
+  {
+    "id": "T1",
+    "dimension": "Thought",
+    "text": "When a worrying thought keeps returning, what usually happens?",
+    "options": [
+      {
+        "text": "I accept the thought as true in the moment.",
+        "score": 0
+      },
+      {
+        "text": "I notice it and try to think about something else.",
+        "score": 1
+      },
+      {
+        "text": "I examine what is fact, what is assumption, and what is only my interpretation.",
+        "score": 3
+      },
+      {
+        "text": "I take it to someone I trust, then decide for myself what is true.",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "id": "T2",
+    "dimension": "Thought",
+    "text": "Before an important event, which description most closely matches your usual preparation?",
+    "options": [
+      {
+        "text": "I focus mainly on practical preparation.",
+        "score": 2
+      },
+      {
+        "text": "I tend to imagine several things that could go wrong.",
+        "score": 1
+      },
+      {
+        "text": "I mentally rehearse how I want to think, respond and perform.",
+        "score": 3
+      },
+      {
+        "text": "I prefer to deal with the situation when it actually happens.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "id": "T3",
+    "dimension": "Thought",
+    "text": "You encounter information that challenges something you strongly believe. What do you usually do first?",
+    "options": [
+      {
+        "text": "I look for evidence that supports my existing view.",
+        "score": 1
+      },
+      {
+        "text": "I consider whether the new information changes any part of my understanding.",
+        "score": 3
+      },
+      {
+        "text": "I set the information aside until I have more context.",
+        "score": 2
+      },
+      {
+        "text": "I defend my existing position.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "id": "T4",
+    "dimension": "Thought",
+    "text": "When you have been thinking about the same problem repeatedly without resolving it, what are you most likely to do?",
+    "options": [
+      {
+        "text": "I continue examining it from the same perspective.",
+        "score": 1
+      },
+      {
+        "text": "I deliberately change my approach or perspective.",
+        "score": 3
+      },
+      {
+        "text": "I put it aside and return to it later.",
+        "score": 2
+      },
+      {
+        "text": "I allow the thoughts to continue until something changes.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "id": "I1",
+    "dimension": "Identity",
+    "text": "After a significant setback, which response is most typical for you?",
+    "options": [
+      {
+        "text": "I begin to doubt whether I can achieve the goal.",
+        "score": 1
+      },
+      {
+        "text": "I look at what happened without letting it define me.",
+        "score": 2
+      },
+      {
+        "text": "I ask what the setback is teaching me about who I need to become.",
+        "score": 3
+      },
+      {
+        "text": "I avoid thinking about it and carry on as if it did not happen.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "id": "I2",
+    "dimension": "Identity",
+    "text": "Which description is closest to how you currently see yourself?",
+    "options": [
+      {
+        "text": "My circumstances largely decide who I can become.",
+        "score": 0
+      },
+      {
+        "text": "My circumstances influence me, but I can grow beyond them.",
+        "score": 2
+      },
+      {
+        "text": "I am still working out which parts of who I am are truly mine.",
+        "score": 1
+      },
+      {
+        "text": "I have a clear picture of the person I am becoming, and it guides my important choices.",
+        "score": 3
+      }
+    ]
+  },
+  {
+    "id": "I3",
+    "dimension": "Identity",
+    "text": "When you set a goal that requires you to operate differently from how you currently do, what usually happens?",
+    "options": [
+      {
+        "text": "I concentrate on the tasks required and let the rest develop naturally.",
+        "score": 2
+      },
+      {
+        "text": "I question whether the goal fits who I am.",
+        "score": 0
+      },
+      {
+        "text": "I identify the qualities and behaviors I need to develop.",
+        "score": 3
+      },
+      {
+        "text": "I usually try to achieve the goal using the way I already operate.",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "id": "I4",
+    "dimension": "Identity",
+    "text": "Which statement most closely describes your relationship with personal change?",
+    "options": [
+      {
+        "text": "I tend to stay the same, even when my circumstances change.",
+        "score": 1
+      },
+      {
+        "text": "I only change when circumstances force me to.",
+        "score": 0
+      },
+      {
+        "text": "When I see that a way of living no longer serves my direction, I change it on purpose.",
+        "score": 3
+      },
+      {
+        "text": "I adapt gradually as life brings new experiences.",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "id": "ER1",
+    "dimension": "Emotional Regulation",
+    "text": "During a heated disagreement, what usually happens?",
+    "options": [
+      {
+        "text": "I respond quickly and think about it afterwards.",
+        "score": 0
+      },
+      {
+        "text": "I notice the feeling rising, pause, and choose my words.",
+        "score": 3
+      },
+      {
+        "text": "I try to pause, but the feeling still shapes what I say.",
+        "score": 1
+      },
+      {
+        "text": "I usually manage not to react, though it takes real effort.",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "id": "ER2",
+    "dimension": "Emotional Regulation",
+    "text": "When something you strongly wanted does not happen, what usually follows?",
+    "options": [
+      {
+        "text": "The disappointment can affect my decisions for some time.",
+        "score": 0
+      },
+      {
+        "text": "I move quickly toward the next objective.",
+        "score": 2
+      },
+      {
+        "text": "I allow myself to process the disappointment and then decide what to do next.",
+        "score": 3
+      },
+      {
+        "text": "I need some time before I regain my usual momentum.",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "id": "ER3",
+    "dimension": "Emotional Regulation",
+    "text": "When you notice yourself becoming angry, anxious or frustrated, what do you typically do?",
+    "options": [
+      {
+        "text": "I usually express the feeling immediately.",
+        "score": 0
+      },
+      {
+        "text": "I try to understand what triggered it before deciding what to do.",
+        "score": 3
+      },
+      {
+        "text": "I distract myself until the feeling becomes less intense.",
+        "score": 1
+      },
+      {
+        "text": "I give myself some time before acting.",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "id": "ER4",
+    "dimension": "Emotional Regulation",
+    "text": "You have an important decision to make while emotionally unsettled. What are you most likely to do?",
+    "options": [
+      {
+        "text": "I decide quickly so I can move past it.",
+        "score": 0
+      },
+      {
+        "text": "I wait, and seek wise counsel if I need it, because my feelings may be clouding my judgement.",
+        "score": 2
+      },
+      {
+        "text": "I settle myself first, then examine the decision deliberately.",
+        "score": 3
+      },
+      {
+        "text": "I let someone else decide for me.",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "id": "IN1",
+    "dimension": "Intentionality",
+    "text": "When you think about the next 12 months, which description fits you best?",
+    "options": [
+      {
+        "text": "I have several things I want, but they compete for attention.",
+        "score": 1
+      },
+      {
+        "text": "I have a reasonably clear picture of what I want and several priorities.",
+        "score": 2
+      },
+      {
+        "text": "Much of my attention is currently shaped by what circumstances require.",
+        "score": 0
+      },
+      {
+        "text": "I have a definite picture of what I am trying to create and why it matters.",
+        "score": 3
+      }
+    ]
+  },
+  {
+    "id": "IN2",
+    "dimension": "Intentionality",
+    "text": "Several opportunities require your attention at the same time. How do you usually decide what to pursue?",
+    "options": [
+      {
+        "text": "I respond to whichever feels most urgent.",
+        "score": 1
+      },
+      {
+        "text": "I weigh each one against my larger priorities.",
+        "score": 3
+      },
+      {
+        "text": "I take on all of them and hope it works out.",
+        "score": 0
+      },
+      {
+        "text": "I weigh urgency alongside how each fits my direction.",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "id": "IN3",
+    "dimension": "Intentionality",
+    "text": "You have a clear long-term vision. What usually happens next?",
+    "options": [
+      {
+        "text": "I keep the vision in mind while managing immediate responsibilities.",
+        "score": 1
+      },
+      {
+        "text": "I translate it into priorities and near-term actions.",
+        "score": 3
+      },
+      {
+        "text": "I create goals, although they may change frequently.",
+        "score": 2
+      },
+      {
+        "text": "I spend more time thinking about the vision than organizing around it.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "id": "IN4",
+    "dimension": "Intentionality",
+    "text": "How do you usually recognize that your current direction needs to change?",
+    "options": [
+      {
+        "text": "Usually when circumstances force me to reconsider it.",
+        "score": 0
+      },
+      {
+        "text": "I periodically review whether my actions still reflect what matters to me.",
+        "score": 3
+      },
+      {
+        "text": "I reconsider when my results become disappointing.",
+        "score": 1
+      },
+      {
+        "text": "I review my direction at important milestones or major changes.",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "id": "O1",
+    "dimension": "Ownership",
+    "text": "When an important outcome does not happen, what do you usually examine first?",
+    "options": [
+      {
+        "text": "The external factors that affected the result.",
+        "score": 1
+      },
+      {
+        "text": "What I could have influenced or done differently.",
+        "score": 3
+      },
+      {
+        "text": "What happened and what I can learn before deciding what to change.",
+        "score": 2
+      },
+      {
+        "text": "Who or what caused the problem.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "id": "O2",
+    "dimension": "Ownership",
+    "text": "You discover that an important decision you made was wrong. What do you typically do?",
+    "options": [
+      {
+        "text": "I explain why the decision made sense at the time.",
+        "score": 1
+      },
+      {
+        "text": "I focus on fixing the immediate consequences.",
+        "score": 2
+      },
+      {
+        "text": "I examine the reasoning or process that produced the decision.",
+        "score": 3
+      },
+      {
+        "text": "I prefer to move on rather than examine it closely.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "id": "O3",
+    "dimension": "Ownership",
+    "text": "Someone gives you feedback that you believe is partly unfair. What usually happens?",
+    "options": [
+      {
+        "text": "I explain my perspective and then decide whether anything is useful.",
+        "score": 2
+      },
+      {
+        "text": "I immediately defend my position.",
+        "score": 0
+      },
+      {
+        "text": "I consider whether there is useful information even if I disagree with the delivery.",
+        "score": 3
+      },
+      {
+        "text": "I listen but generally leave the issue there.",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "id": "O4",
+    "dimension": "Ownership",
+    "text": "Something outside your control seriously disrupts an important plan. What is most typical?",
+    "options": [
+      {
+        "text": "I spend some time dealing with the frustration before moving forward.",
+        "score": 1
+      },
+      {
+        "text": "I adjust the plan once I understand what has changed.",
+        "score": 2
+      },
+      {
+        "text": "I focus quickly on the part of the situation I can still influence.",
+        "score": 3
+      },
+      {
+        "text": "I find it difficult to regain momentum until circumstances improve.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "id": "EX1",
+    "dimension": "Execution",
+    "text": "You planned an important task, but unexpected demands consume most of your day. What usually happens?",
+    "options": [
+      {
+        "text": "I push the task to another day.",
+        "score": 0
+      },
+      {
+        "text": "I try to fit it in if enough time remains.",
+        "score": 1
+      },
+      {
+        "text": "I identify another defined time to complete it.",
+        "score": 2
+      },
+      {
+        "text": "I identify the essential outcome and find another way to complete it.",
+        "score": 3
+      }
+    ]
+  },
+  {
+    "id": "EX2",
+    "dimension": "Execution",
+    "text": "When you decide that a new behavior is important, what do you usually rely on most?",
+    "options": [
+      {
+        "text": "Remembering to do it each day.",
+        "score": 1
+      },
+      {
+        "text": "Creating a routine or environment that makes the behavior easier to repeat.",
+        "score": 3
+      },
+      {
+        "text": "Starting strongly and adjusting as I learn what works.",
+        "score": 2
+      },
+      {
+        "text": "Waiting until I feel sufficiently motivated.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "id": "EX3",
+    "dimension": "Execution",
+    "text": "You know an important task needs to be done, but you do not feel motivated. What usually happens?",
+    "options": [
+      {
+        "text": "I wait until I feel more motivated.",
+        "score": 0
+      },
+      {
+        "text": "I remind myself why it matters and begin, even with the smallest part.",
+        "score": 3
+      },
+      {
+        "text": "I start with an easy part and let the momentum build.",
+        "score": 2
+      },
+      {
+        "text": "I usually work on something else first.",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "id": "EX4",
+    "dimension": "Execution",
+    "text": "At the end of a demanding week, how often do your most important priorities receive meaningful attention?",
+    "options": [
+      {
+        "text": "Being busy often leaves little room for what matters most.",
+        "score": 0
+      },
+      {
+        "text": "It depends considerably on what happens that week.",
+        "score": 1
+      },
+      {
+        "text": "The important things usually receive attention, although some are postponed.",
+        "score": 2
+      },
+      {
+        "text": "I deliberately protect time for the things that matter most.",
+        "score": 3
+      }
+    ]
+  },
+  {
+    "id": "R1",
+    "dimension": "Relational Alignment",
+    "text": "Someone important to you strongly disagrees with you. What do you usually do?",
+    "options": [
+      {
+        "text": "I focus on explaining why my position is correct.",
+        "score": 0
+      },
+      {
+        "text": "I listen to their position before deciding how to respond.",
+        "score": 3
+      },
+      {
+        "text": "I explain my position and look for a practical way forward.",
+        "score": 2
+      },
+      {
+        "text": "I tend to avoid the disagreement unless it becomes unavoidable.",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "id": "R2",
+    "dimension": "Relational Alignment",
+    "text": "Someone you care about repeatedly asks you to do something that conflicts with an important priority. What usually happens?",
+    "options": [
+      {
+        "text": "I agree, even though it costs me something important, and the frustration stays with me.",
+        "score": 0
+      },
+      {
+        "text": "I sometimes say no, but I feel guilty about it.",
+        "score": 1
+      },
+      {
+        "text": "I explain the conflict honestly and look for a way to honour both the person and my priority.",
+        "score": 3
+      },
+      {
+        "text": "I agree to the part I can truly do, and protect the rest.",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "id": "R3",
+    "dimension": "Relational Alignment",
+    "text": "You need to raise an issue that may disappoint someone you value. What are you most likely to do?",
+    "options": [
+      {
+        "text": "I postpone it until the issue becomes unavoidable.",
+        "score": 0
+      },
+      {
+        "text": "I choose my words carefully and address it directly.",
+        "score": 3
+      },
+      {
+        "text": "I hint at the issue and hope the person understands.",
+        "score": 1
+      },
+      {
+        "text": "I address it directly but focus strongly on getting my position accepted.",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "id": "R4",
+    "dimension": "Relational Alignment",
+    "text": "When keeping the peace conflicts with something you genuinely believe is important, what usually happens?",
+    "options": [
+      {
+        "text": "I keep the peace, and the matter stays unsettled inside me.",
+        "score": 0
+      },
+      {
+        "text": "I say what I believe while protecting the relationship.",
+        "score": 3
+      },
+      {
+        "text": "I stay quiet for now and decide later whether to raise it.",
+        "score": 1
+      },
+      {
+        "text": "I state my position clearly, even if the conversation becomes uncomfortable.",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "id": "G1",
+    "dimension": "Potential / Growth Orientation",
+    "text": "You receive a responsibility you have never handled before. What usually happens?",
+    "options": [
+      {
+        "text": "I find someone experienced and follow their lead.",
+        "score": 2
+      },
+      {
+        "text": "I assume my lack of experience will hold me back.",
+        "score": 0
+      },
+      {
+        "text": "I work out what I need to learn, find people who have done it, and begin.",
+        "score": 3
+      },
+      {
+        "text": "I feel unsure, but I start and learn as I go.",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "id": "G2",
+    "dimension": "Potential / Growth Orientation",
+    "text": "Feedback reveals a weakness you were not previously aware of. What usually happens?",
+    "options": [
+      {
+        "text": "I consider whether the feedback is fair.",
+        "score": 1
+      },
+      {
+        "text": "I become curious about what I could do differently.",
+        "score": 3
+      },
+      {
+        "text": "I focus first on whether the person giving the feedback is qualified to judge me.",
+        "score": 0
+      },
+      {
+        "text": "I identify something I can test or improve.",
+        "score": 2
+      }
+    ]
+  },
+  {
+    "id": "G3",
+    "dimension": "Potential / Growth Orientation",
+    "text": "Your performance has reached a comfortable level but is no longer improving. What are you most likely to do?",
+    "options": [
+      {
+        "text": "I continue what works unless a new challenge appears.",
+        "score": 1
+      },
+      {
+        "text": "I introduce a new challenge, skill or environment.",
+        "score": 3
+      },
+      {
+        "text": "I gradually improve the existing process.",
+        "score": 2
+      },
+      {
+        "text": "I accept the plateau if the results are satisfactory.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "id": "G4",
+    "dimension": "Potential / Growth Orientation",
+    "text": "When you think about who you could become over the next few years, what most closely describes your approach?",
+    "options": [
+      {
+        "text": "I do not think much about it. I take life as it comes.",
+        "score": 0
+      },
+      {
+        "text": "I focus on my goals more than on who I am becoming.",
+        "score": 1
+      },
+      {
+        "text": "I think about the abilities I would need to develop.",
+        "score": 2
+      },
+      {
+        "text": "I decide the qualities, thoughts and habits I want to live by, and practise them on purpose.",
+        "score": 3
+      }
+    ]
+  }
+];
+const dimensionGuidance = {
+  "Thought": [
+    "Thought Development",
+    "Some thoughts are growing in you that you did not plant. Begin to notice them, question them, and choose the ones you keep.",
+    "You can watch a thought without obeying it. Now plant, on purpose, the thoughts that lead where you are going."
+  ],
+  "Identity": [
+    "Identity Development",
+    "You are still borrowing parts of who you are. Decide who you are becoming, and let your choices begin to prove it.",
+    "You know who you are becoming. Keep giving that person daily evidence. Identity is built by what you repeat."
+  ],
+  "Emotional Regulation": [
+    "Emotional Regulation Development",
+    "Your feelings often answer before you do. Make room for one breath between the feeling and your response.",
+    "You can feel deeply without handing your feelings the wheel. Keep that space. It is where your choices live."
+  ],
+  "Intentionality": [
+    "Intentionality Development",
+    "Your energy is spread across too many fields. Choose what matters most, and let the rest wait its turn.",
+    "You know what matters most. Now let that clarity decide how you spend each day."
+  ],
+  "Ownership": [
+    "Ownership Development",
+    "Much of your attention goes to what you cannot control. Bring it back to the part that is yours to move.",
+    "You take ownership of your life. Keep it free of self-blame: own the next step, not every outcome."
+  ],
+  "Execution": [
+    "Execution Development",
+    "You know what to plant. Now water it daily, whether you feel like it or not.",
+    "What you intend, you tend to do. Protect the routines that make the right action easy to repeat."
+  ],
+  "Relational Alignment": [
+    "Relational Alignment Development",
+    "You often bend to keep others comfortable. Learn to say what matters to you, kindly and plainly, and keep the relationship.",
+    "You can stay close to people without losing yourself. Keep honouring both the person and your direction."
+  ],
+  "Potential / Growth Orientation": [
+    "Growth Development",
+    "You tend to stay within what you already know. Choose one thing to learn, and let the stretch begin small.",
+    "You lean towards growth. Turn possibility into ability by practising what you are learning."
+  ]
+};
+const patterns = {
+  "visionExecution": [
+    "Vision–Execution Gap",
+    "You see clearly what you want. Your daily actions have not yet caught up with your vision. The seed is chosen; it has not yet been watered.",
+    "Choose one important action, make it easy to do, and repeat it until it is yours."
+  ],
+  "identityExecution": [
+    "Identity–Behaviour Gap",
+    "You know who you are becoming, but your routines still belong to who you were. Identity grows strong on evidence.",
+    "Choose one action the person you are becoming would take every day, and make it non-negotiable."
+  ],
+  "emotionalOverride": [
+    "Emotional Override",
+    "You know what to do. In the moment, your feelings often decide for you. The law has not changed; the feeling is simply louder.",
+    "Notice the feeling, name it, settle, then choose the response that serves your direction."
+  ],
+  "agencyAction": [
+    "Agency-to-Action Gap",
+    "You know your life is yours to shape. Now turn that knowing into action you can see.",
+    "Ask, 'What is the next thing within my control?' Then do it today."
+  ],
+  "relationalAdaptation": [
+    "Relational Over-Adaptation",
+    "You know your own mind, but with others you often set it aside to keep the peace. Peace that costs you your direction is not peace.",
+    "Say what matters to you, kindly and plainly, and stay in the relationship."
+  ],
+  "fragmentedDirection": [
+    "Fragmented Direction",
+    "Parts of your garden are growing at different speeds, and the larger direction is not yet chosen. Without a direction, effort scatters.",
+    "Choose one definite direction, then let your priorities line up behind it."
+  ],
+  "expansionReadiness": [
+    "Expansion Readiness",
+    "Your identity, your direction and your appetite for growth are strong. The ground is ready for something bigger.",
+    "Choose a stretch that excites you and scares you, and practise your way into it."
+  ],
+  "integrated": [
+    "Integrated Alignment",
+    "Your garden is evenly tended. No single area is holding you back. Now choose the one bed you will tend hardest.",
+    "Your lowest dimension, {low}, is the place to begin."
+  ],
+  "unevenGarden": [
+    "Uneven Garden",
+    "Your garden is uneven. {top} is growing strongly, while {low} has been left to grow on its own. Your progress will be held back by {low}, not lifted by {top}.",
+    "Give {low} your deliberate attention. That is where your next result is waiting."
+  ],
+  "earlyGround": [
+    "Ground Being Prepared",
+    "Across your eight dimensions, much of what is growing has not yet been chosen on purpose. This is not a verdict on your worth or your potential. It is a starting point: the ground is ready to be planted.",
+    "Begin small and begin now: one thought, one practice and one reflection a day."
+  ]
+};
+const dimensionKey = Object.fromEntries(dimensions.map(d => [d, d]));
+const SHORT = {"Thought":"Thought","Identity":"Identity","Emotional Regulation":"Emotion","Intentionality":"Intention","Ownership":"Ownership","Execution":"Execution","Relational Alignment":"Relationships","Potential / Growth Orientation":"Growth"};
+const PROGRESS_KEY = "mindAlignmentProgress";
+const RESET_TOKEN_KEY = "podMindResetToken";
+const SECONDS_PER_QUESTION = 22;
+const MILESTONES = {
+  8: "A quarter of the way. Your Thought and Identity petals are in.",
+  16: "Halfway. Emotion and Intention are in. Keep going.",
+  24: "Three quarters done. Ownership and Execution are in. Eight to go."
+};
+// Which dimension each pattern shows itself in, for "You told us"
+const PATTERN_DIMENSION = { visionExecution: "Execution", identityExecution: "Execution", emotionalOverride: "Emotional Regulation", agencyAction: "Execution", relationalAdaptation: "Relational Alignment", fragmentedDirection: "Intentionality" };
+const FIRST_MOVE = {
+  visionExecution: "Choose one task you have been postponing and do the first ten minutes of it today.",
+  identityExecution: "Name one thing the person you are becoming would do today, and do it before tonight.",
+  emotionalOverride: "The next time a strong feeling rises today, pause for one full breath before you answer.",
+  agencyAction: "Pick one decision you have been waiting on, and set a time today to make it.",
+  relationalAdaptation: "In one conversation today, say what you actually think, kindly and plainly.",
+  fragmentedDirection: "Write down the one thing that matters most this week. Let everything else wait.",
+  expansionReadiness: "Choose one stretch you have been circling, and take its first step today.",
+  integrated: "Notice one thought about your {low} today, and write it down exactly as it sounds.",
+  unevenGarden: "Notice one thought about your {low} today, and write it down exactly as it sounds.",
+  earlyGround: "Notice one thought that keeps returning today, and write it down exactly as it sounds."
+};
+// When strengths tie, the earlier pattern wins
+const PRIORITY = ["emotionalOverride","visionExecution","identityExecution","agencyAction","relationalAdaptation","fragmentedDirection","expansionReadiness"];
+let currentQuestion = 0;
+let answers = [];
+let startedAt = 0;
+let latestResult = null;
+let advanceTimer = null;
+
+function store(key, value) { try { value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch (e) {} }
+function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+function saveProgress() { store(PROGRESS_KEY, JSON.stringify({ v: ASSESSMENT_VERSION, q: currentQuestion, answers, startedAt })); }
+function readProgress() {
+  try {
+    const p = JSON.parse(load(PROGRESS_KEY) || "null");
+    if (!p || p.v !== ASSESSMENT_VERSION || !Array.isArray(p.answers)) return null;
+    const answered = p.answers.filter(a => Number.isInteger(a)).length;
+    return answered > 0 && answered < questions.length ? p : null;
+  } catch (e) { return null; }
+}
+function show(id) {
+  ["intro","assessment","results"].forEach(s => document.getElementById(s).classList.toggle("hidden", s !== id));
+  window.scrollTo({ top: 0 });
+}
+
+// Anonymous counter (no name, email or answers): how many start and finish the index.
+function countEvent(body){
+  try { fetch("/api/assessment/event", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ version: ASSESSMENT_VERSION, source: load(SOURCE_KEY) || "direct", ...body }), keepalive: true }).catch(function(){}); } catch (e) {}
+}
+function startAssessment(){
+  countEvent({ kind: "start" });
+  currentQuestion = 0; answers = []; startedAt = Date.now();
+  saveProgress(); show("assessment"); renderQuestion();
+}
+function resumeAssessment(){
+  const p = readProgress();
+  if (!p) return startAssessment();
+  answers = p.answers; startedAt = p.startedAt || Date.now();
+  currentQuestion = Math.min(p.q || 0, questions.length - 1);
+  const firstGap = answers.findIndex((a, i) => i < questions.length && !Number.isInteger(a));
+  if (firstGap >= 0 && firstGap < currentQuestion) currentQuestion = firstGap;
+  show("assessment"); renderQuestion();
+}
+function retake(){ store(PROGRESS_KEY, null); show("intro"); startAssessment(); }
+
+function renderQuestion(){
+  const q = questions[currentQuestion];
+  document.getElementById("questionNumber").textContent = `Question ${currentQuestion+1}`;
+  document.getElementById("questionText").textContent = q.text;
+  const left = Math.max(1, Math.ceil((questions.length - currentQuestion) * SECONDS_PER_QUESTION / 60));
+  document.getElementById("progressText").textContent = `Question ${currentQuestion+1} of ${questions.length} · about ${left} min left`;
+  const pct = Math.round((currentQuestion / questions.length) * 100);
+  document.getElementById("percent").textContent = `${pct}%`;
+  document.getElementById("progressBar").style.width = `${pct}%`;
+  document.getElementById("milestone").textContent = MILESTONES[currentQuestion] || "";
+  if (window.GardenArt) document.getElementById("stemArt").innerHTML = window.GardenArt.stem(pct);
+  const options = document.getElementById("options"); options.innerHTML = "";
+  q.options.forEach((option, index) => {
+    const button = document.createElement("button"); button.className = "option"; button.textContent = option.text;
+    if (answers[currentQuestion] === index) button.classList.add("selected");
+    button.onclick = () => selectOption(index); options.appendChild(button);
+  });
+  // Let no outline carry over from the previous tap (iPhone keeps the last touch highlighted)
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  document.getElementById("nextButton").disabled = answers[currentQuestion] === undefined || answers[currentQuestion] === null;
+  document.getElementById("nextButton").textContent = currentQuestion === questions.length - 1 ? "See my results →" : "Continue →";
+}
+function selectOption(index){
+  answers[currentQuestion] = index;
+  saveProgress();
+  document.querySelectorAll(".option").forEach((b, i) => b.classList.toggle("selected", i === index));
+  document.getElementById("nextButton").disabled = false;
+  // Move on by itself, except on the last question
+  clearTimeout(advanceTimer);
+  if (currentQuestion < questions.length - 1) {
+    const at = currentQuestion;
+    advanceTimer = setTimeout(() => { if (currentQuestion === at) nextQuestion(); }, 380);
+  }
+}
+function nextQuestion(){
+  clearTimeout(advanceTimer);
+  if (!Number.isInteger(answers[currentQuestion])) return;
+  if (currentQuestion < questions.length - 1) { currentQuestion++; saveProgress(); renderQuestion(); window.scrollTo({ top: 0 }); }
+  else calculateResults();
+}
+function previousQuestion(){ clearTimeout(advanceTimer); if (currentQuestion > 0) { currentQuestion--; saveProgress(); renderQuestion(); } }
+
+function calculateResults(){
+  if (answers.length !== questions.length || answers.some(a => !Number.isInteger(a))) return;
+  const raw = {}; dimensions.forEach(d => raw[d] = 0);
+  const responseValues = [];
+  questions.forEach((q, i) => { const value = q.options[answers[i]].score; raw[q.dimension] += value; responseValues.push(value); });
+  const scores = {}; dimensions.forEach(d => scores[d] = Math.round((raw[d] / 12) * 100));
+  const values = Object.values(scores); const mean = values.reduce((a, b) => a + b, 0) / values.length;
+  const variance = values.reduce((s, v) => s + Math.pow(v - mean, 2), 0) / values.length;
+  const sd = Math.sqrt(variance);
+  const deviations = {}; dimensions.forEach(d => deviations[d] = Math.round((scores[d] - mean) * 10) / 10);
+  const gaps = {
+    intentionalityExecution: scores["Intentionality"] - scores["Execution"],
+    identityExecution: scores["Identity"] - scores["Execution"],
+    thoughtEmotion: scores["Thought"] - scores["Emotional Regulation"],
+    ownershipExecution: scores["Ownership"] - scores["Execution"],
+    // Over-adaptation: a clear sense of self that is not held in relationships
+    identityRelational: scores["Identity"] - scores["Relational Alignment"]
+  };
+  const seconds = startedAt ? Math.round((Date.now() - startedAt) / 1000) : null;
+  const quality = {
+    complete: true,
+    seconds,
+    sameResponseCount: Math.max(...answers.map(a => answers.filter(x => x === a).length)),
+    sameScoreCount: Math.max(...[0,1,2,3].map(v => responseValues.filter(x => x === v).length)),
+    extremeResponseRate: responseValues.filter(v => v === 0 || v === 3).length / responseValues.length,
+    flags: []
+  };
+  if (quality.sameResponseCount >= 28 || quality.sameScoreCount >= 30) quality.flags.push("possible_straight_line");
+  if (seconds !== null && seconds < 150) quality.flags.push("too_fast");
+  if (quality.extremeResponseRate >= 0.9) quality.flags.push("possible_extreme_response_style");
+  const overall = Math.round(mean);
+  const patternResult = derivePatterns(scores, mean, sd, gaps);
+  latestResult = { version: ASSESSMENT_VERSION, overall, scores, raw, mean, sd, deviations, gaps, quality, primaryPattern: patternResult.primary, secondaryPattern: patternResult.secondary, answers };
+  store(PROGRESS_KEY, null);
+  countEvent({ kind: "finish", pattern: latestResult.primaryPattern, secondary: latestResult.secondaryPattern, score: overall, seconds,
+    rushed: quality.flags.includes("possible_straight_line") || quality.flags.includes("too_fast") });
+  showResults(latestResult);
+}
+function derivePatterns(scores, mean, sd, gaps){
+  const candidates = [];
+  if (gaps.intentionalityExecution >= 20) candidates.push({ key: "visionExecution", strength: gaps.intentionalityExecution });
+  if (gaps.identityExecution >= 20) candidates.push({ key: "identityExecution", strength: gaps.identityExecution });
+  if (gaps.thoughtEmotion >= 20 && scores["Emotional Regulation"] < 65) candidates.push({ key: "emotionalOverride", strength: gaps.thoughtEmotion });
+  if (gaps.ownershipExecution >= 20) candidates.push({ key: "agencyAction", strength: gaps.ownershipExecution });
+  if (gaps.identityRelational >= 20 && scores["Relational Alignment"] < 70) candidates.push({ key: "relationalAdaptation", strength: gaps.identityRelational });
+  if (scores["Intentionality"] < 60 && sd >= 15) candidates.push({ key: "fragmentedDirection", strength: Math.round(sd) });
+  if (scores["Potential / Growth Orientation"] >= 80 && scores["Identity"] >= 75 && scores["Intentionality"] >= 75 && !candidates.length) candidates.push({ key: "expansionReadiness", strength: 1 });
+  candidates.sort((a, b) => b.strength - a.strength || PRIORITY.indexOf(a.key) - PRIORITY.indexOf(b.key));
+  let primary = candidates[0]?.key;
+  if (!primary) primary = sd >= 12 ? "unevenGarden" : (mean < 45 ? "earlyGround" : "integrated");
+  let secondary = null;
+  if (candidates.length > 1 && candidates[1].key !== primary) secondary = candidates[1].key;
+  return { primary, secondary };
+}
+function getProductRecommendation(result) {
+  if (window.PODPrescriptionEngine && typeof window.PODPrescriptionEngine.getDevelopmentPrescription === "function") {
+    try { return window.PODPrescriptionEngine.getDevelopmentPrescription(result); } catch (e) {}
+  }
+  return null;
+}
+function fill(text, ctx){ return String(text || "").replace(/\{low\}/g, ctx.low).replace(/\{top\}/g, ctx.top); }
+
+function showResults(result){
+  show("results");
+  const flags = result.quality.flags;
+  document.getElementById("rushed").classList.toggle("hidden", !(flags.includes("possible_straight_line") || flags.includes("too_fast")));
+  document.getElementById("overallScore").textContent = result.overall;
+  document.getElementById("summary").innerHTML = '<p class="small" style="max-width:520px;margin:0 auto">The index summarises your answers across the eight dimensions. The most useful part of your result is the pattern within your profile, not the number by itself.</p>';
+
+  const byDev = dimensions.map(d => ({ d, dev: result.deviations[d], score: result.scores[d] })).sort((a, b) => a.dev - b.dev || a.score - b.score);
+  const lowDim = byDev[0].d, topDim = byDev[byDev.length - 1].d;
+  const ctx = { low: SHORT[lowDim], top: SHORT[topDim] };
+
+  const primary = patterns[result.primaryPattern];
+  document.getElementById("primaryPatternTitle").textContent = primary[0];
+  document.getElementById("primaryPatternText").textContent = fill(primary[1], ctx);
+  document.getElementById("primaryPatternPractice").textContent = fill(primary[2], ctx);
+  document.getElementById("firstMove").textContent = fill(FIRST_MOVE[result.primaryPattern], ctx);
+
+  // "You told us": their own lowest-scoring answer in the dimension where this pattern shows itself
+  const dimForQuote = PATTERN_DIMENSION[result.primaryPattern] || (result.primaryPattern === "expansionReadiness" ? null : lowDim);
+  let quote = null;
+  if (dimForQuote) {
+    questions.forEach((q, i) => {
+      if (q.dimension !== dimForQuote) return;
+      const o = q.options[result.answers[i]];
+      if (o && o.score <= 1 && (!quote || o.score < quote.score)) quote = o;
+    });
+  }
+  document.getElementById("youSaid").classList.toggle("hidden", !quote);
+  if (quote) document.getElementById("youSaidText").textContent = "“" + quote.text + "” That is where this pattern shows itself.";
+
+  const secondaryBox = document.getElementById("secondaryPattern");
+  if (result.secondaryPattern) {
+    const p = patterns[result.secondaryPattern];
+    secondaryBox.classList.remove("hidden");
+    document.getElementById("secondaryPatternTitle").textContent = p[0];
+    document.getElementById("secondaryPatternText").textContent = fill(p[1], ctx);
+    document.getElementById("secondaryPatternPractice").textContent = fill(p[2], ctx);
+  } else secondaryBox.classList.add("hidden");
+
+  // Dimensions
+  const box = document.getElementById("dimensions");
+  box.replaceChildren();
+  dimensions.forEach((d, idx) => {
+    const score = result.scores[d], deviation = result.deviations[d];
+    let relation = "Relatively balanced", insight = dimensionGuidance[d][2];
+    if (deviation <= -8) { relation = "Below your own average"; insight = dimensionGuidance[d][1]; }
+    else if (deviation >= 8) { relation = "Relative strength"; insight = dimensionGuidance[d][2]; }
+    const det = document.createElement("details");
+    det.className = "dimension" + (deviation <= -8 ? " low" : "");
+    det.id = "dim-" + idx;
+    det.innerHTML = '<summary><span class="name"></span><span class="val"></span><span class="dimension-bar"><span class="dimension-fill" style="display:block"></span></span><span class="dimension-meta"></span></summary><div class="dimension-insight"></div>';
+    det.querySelector(".name").textContent = d;
+    det.querySelector(".val").textContent = score;
+    det.querySelector(".dimension-fill").style.width = score + "%";
+    det.querySelector(".dimension-meta").textContent = relation + " · " + (deviation > 0 ? "+" : "") + deviation.toFixed(1) + " against your own average";
+    det.querySelector(".dimension-insight").textContent = insight;
+    box.appendChild(det);
+  });
+
+  if (window.GardenArt) {
+    const flowerBox = document.getElementById("flower");
+    flowerBox.innerHTML = window.GardenArt.flower(dimensions.map(d => [SHORT[d] || d, result.scores[d]]), result.overall);
+    flowerBox.querySelectorAll(".petal").forEach(p => {
+      const open = () => { const el = document.getElementById("dim-" + p.dataset.i); if (el) { el.open = true; el.scrollIntoView({ behavior: "smooth", block: "center" }); } };
+      p.addEventListener("click", open); p.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    });
+  }
+
+  // Next step: everyone starts with the free Reset; the POD or MAHPP comes after
+  const data = window.PODPrescriptionData;
+  const rx = data?.PRESCRIPTIONS?.[result.primaryPattern] || data?.PRESCRIPTIONS?.integrated || {};
+  const generic = ["integrated","unevenGarden","earlyGround"].includes(result.primaryPattern);
+  document.getElementById("prescriptionFocus").textContent = generic ? "Your growth edge is " + ctx.low + ". The Reset is where you begin to tend it." : (rx.focus || "");
+  document.getElementById("prescriptionPractice").textContent = generic
+    ? "For the next seven days, give your " + ctx.low + " deliberate attention: five short practices that strengthen it, alongside the Reset."
+    : (rx.practice || "");
+  document.getElementById("prescriptionSuccess").textContent = generic
+    ? "Your " + ctx.low + " becomes steadier, and you can point to at least four practices that moved it forward."
+    : (rx.successSignal || "");
+  document.getElementById("prescriptionMetric").textContent = rx.metricTarget || rx.metric || "";
+  document.getElementById("prescriptionFooter").textContent = rx.footer || "This is a developmental reflection, not a clinical diagnosis.";
+  const after = rx.product && rx.product !== "7-Day Mind Reset" ? rx.productFullName || rx.product : "Personal Optimization Drill (POD)";
+  document.getElementById("afterReset").textContent = after.indexOf("MAHPP") >= 0
+    ? "After your Reset: the 12-week " + after + ", when you are ready to go deeper."
+    : "After your Reset: the 21-day " + after + ", opening soon.";
+
+  // Share on WhatsApp
+  const shareText = "My mind garden: strongest in " + ctx.top + ", still growing in " + ctx.low + ". Take the free Mind Alignment Index and see yours: " + location.origin + "/mind-alignment?ref=share";
+  document.getElementById("shareBtn").href = "https://wa.me/?text=" + encodeURIComponent(shareText);
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ---------- Saving the profile and starting the Reset ---------- */
+function buildProfile(name, email, whatsapp){
+  const data = window.PODPrescriptionData;
+  const rx = data?.PRESCRIPTIONS?.[latestResult.primaryPattern] || data?.PRESCRIPTIONS?.integrated || {};
+  return {
+    name, email, whatsapp, consent: true,
+    assessmentVersion: ASSESSMENT_VERSION, overallScore: latestResult.overall, dimensionScores: latestResult.scores,
+    rawDimensionScores: latestResult.raw, profileMean: latestResult.mean, profileSD: latestResult.sd,
+    dimensionDeviations: latestResult.deviations, gaps: latestResult.gaps, primaryPattern: latestResult.primaryPattern,
+    secondaryPattern: latestResult.secondaryPattern, responseQuality: { ...latestResult.quality, source: load(SOURCE_KEY) || "direct" }, answers: latestResult.answers,
+    recommendedProduct: "7-Day Mind Reset", recommendationStage: rx.stage || "", recommendationReason: rx.reason || "", recommendationCTA: rx.nextStep || ""
+  };
+}
+function readForm(){
+  const msg = document.getElementById("leadMessage");
+  msg.className = "msg";
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const whatsapp = document.getElementById("whatsapp").value.trim();
+  if (!latestResult) { msg.textContent = "Your result is not ready yet."; return null; }
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = "Please enter your name and a valid email address."; msg.className = "msg error"; return null; }
+  if (whatsapp && !/^\+?[0-9 ()-]{7,20}$/.test(whatsapp)) { msg.textContent = "Please check your WhatsApp number, or leave it empty."; msg.className = "msg error"; return null; }
+  if (!document.getElementById("consent").checked) { msg.textContent = "Please tick the box to agree to the privacy notice."; msg.className = "msg error"; return null; }
+  return { name, email, whatsapp };
+}
+async function postJson(url, body){
+  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  let out = {}; try { out = await res.json(); } catch (e) {}
+  if (!res.ok || !out.success) throw new Error(out.error || "Something went wrong. Please try again.");
+  return out;
+}
+let savedOnce = false;
+async function saveProfile(f){
+  if (savedOnce) return;
+  await postJson("/api/save-profile", buildProfile(f.name, f.email, f.whatsapp));
+  savedOnce = true;
+}
+function busy(on){ ["startResetBtn","saveOnlyBtn"].forEach(id => document.getElementById(id).disabled = on); }
+async function startReset(){
+  const f = readForm(); if (!f) return;
+  const msg = document.getElementById("leadMessage");
+  busy(true); msg.textContent = "Saving your result and opening your Reset…";
+  try {
+    await saveProfile(f);
+    const r = await postJson("/api/reset/start", { name: f.name, email: f.email });
+    store(RESET_TOKEN_KEY, r.token);
+    location.href = "/reset";
+  } catch (e) { busy(false); msg.textContent = e.message; msg.className = "msg error"; }
+}
+async function saveOnly(){
+  const f = readForm(); if (!f) return;
+  const msg = document.getElementById("leadMessage");
+  busy(true); msg.textContent = "Saving…";
+  try { await saveProfile(f); msg.textContent = "Your result is saved. Your Reset is here whenever you are ready."; document.getElementById("saveOnlyBtn").disabled = true; document.getElementById("startResetBtn").disabled = false; }
+  catch (e) { busy(false); msg.textContent = e.message; msg.className = "msg error"; }
+}
+
+/* ---------- On arrival ---------- */
+// Where the visitor came from (?ref=linkedin etc.), kept from their first visit
+const SOURCE_KEY = "podSource";
+(function source(){
+  try {
+    const ref = (new URLSearchParams(location.search).get("ref") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30);
+    if (ref && !load(SOURCE_KEY)) store(SOURCE_KEY, ref);
+  } catch (e) {}
+})();
+(function init(){
+  const p = readProgress();
+  if (p) {
+    const answered = p.answers.filter(a => Number.isInteger(a)).length;
+    document.getElementById("resumeText").textContent = "You have answered " + answered + " of " + questions.length + " questions. Your answers are saved on this phone.";
+    document.getElementById("resumeBox").classList.remove("hidden");
+    document.getElementById("beginBtn").classList.add("hidden");
+  }
+  if (Date.now() < Date.parse("2026-11-16T23:00:00Z")) document.getElementById("resetWeekNote").classList.remove("hidden");
+})();
+</script>
+</body></html>

@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /results-admin
+Disallow: /blueprint-admin
+Disallow: /pod-admin
+Disallow: /api/
+Sitemap: https://thepodafrica.com/sitemap.xml
