@@ -304,3 +304,12 @@ a.shopcard:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(20,37,74
 .dhero-art .ph-badge span{color:#f3eee2!important}
 .dhero-art .ph-badge span::first-letter{color:#d7b57b}
 .dhero-art .ph-badge{right:-8px;bottom:4%}@media(max-width:900px){.dhero-art .ph-badge{right:0}}
+/* page photo heroes */
+.dhero-page .dhero-copy h1{font-size:clamp(36px,4.4vw,58px);line-height:1.05;max-width:16ch}
+.dhero-page .dhero-copy .lead{max-width:560px}
+.dhero-page .dhero-art{min-height:480px}
+.dhero-art .ph-small.ph-tall{aspect-ratio:4/5;width:36%;object-position:top}
+.dhero-page+section.section{padding-top:clamp(40px,5vw,72px)!important}
+@media(max-width:900px){.dhero-page .dhero-art{min-height:380px}}
+@media(max-width:560px){.dhero-page .dhero-art{min-height:300px}}
+.dhero-page .dhero-art .ph-badge{max-width:310px}
