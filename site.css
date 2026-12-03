@@ -266,3 +266,36 @@ a.shopcard:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(20,37,74
 .site .tile.navytile .meta{color:#d7b57b}
 .site .tile.navytile .btn{background:#e9dcbc;color:#14254a}
 .site .tile.navytile .push{margin-top:14px}
+
+/* Discover hero */
+.dhero{padding:clamp(40px,6vw,80px) 0 clamp(48px,6vw,84px);position:relative;overflow:hidden}
+.dhero::before{content:"";position:absolute;right:-12%;top:-30%;width:70%;height:150%;background:radial-gradient(closest-side,rgba(201,160,90,.16),rgba(201,160,90,0));pointer-events:none}
+.dhero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center;position:relative}
+.dquote{margin:0 0 22px;padding:0;border:0}
+.dquote p{font-family:var(--serif-display)!important;font-size:clamp(38px,4.6vw,60px)!important;line-height:1.06!important;color:var(--ink)!important;font-weight:500;letter-spacing:-.01em;margin:0!important;position:relative}
+.dquote p::before{content:"“";position:absolute;left:-.55em;top:-.18em;color:var(--gold);font-size:1.4em;line-height:1}
+.dquote footer{margin-top:20px;display:flex;align-items:center;gap:12px;font:600 15px var(--sans);color:var(--ink)}
+.dquote footer::before{content:"";width:36px;height:2px;background:var(--gold)}
+.dquote footer span{font-weight:500;color:var(--gold-text);letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+.dhero-art{position:relative;min-height:520px}
+.dhero-art .ph-main{position:absolute;right:0;top:0;width:82%;height:86%;object-fit:cover;border-radius:24px;box-shadow:0 24px 60px rgba(15,31,66,.22)}
+.dhero-art .ph-small{position:absolute;left:0;bottom:0;width:46%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;border:6px solid var(--paper);box-shadow:0 18px 44px rgba(15,31,66,.24)}
+.dhero-art .ph-badge{position:absolute;right:6%;bottom:2%;background:#0f1f42;color:#e9dcbc;border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:4px;font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;box-shadow:0 14px 34px rgba(15,31,66,.3)}
+.dhero-art .ph-badge span:nth-child(2){color:#d7b57b}
+@media(max-width:900px){.dhero-grid{grid-template-columns:1fr}.dhero-art{min-height:420px}.dquote p::before{left:-.4em}}
+@media(max-width:520px){.dhero-art{min-height:320px}.dhero-art .ph-badge{padding:12px 14px;font-size:10px}}
+/* two questions */
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
+.twoq>div{border-top:2px solid var(--gold);padding-top:22px}
+.twoq .qnum{font:600 12px var(--sans);letter-spacing:.2em;color:var(--gold-text);margin-bottom:10px}
+.twoq h2{font-size:clamp(28px,2.8vw,36px)!important}
+@media(max-width:760px){.twoq{grid-template-columns:1fr}}
+/* ticks */
+.ticks{list-style:none;padding:0;margin:18px 0 22px}
+.ticks li{position:relative;padding:12px 0 12px 34px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.55}
+.ticks li::before{content:"";position:absolute;left:4px;top:19px;width:14px;height:8px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.ticks b{color:var(--ink)}
+/* pull quote band */
+.pullband{text-align:center}
+.pull{font-family:var(--serif-display)!important;font-style:italic;font-size:clamp(26px,3.2vw,40px)!important;line-height:1.25!important;color:var(--ink)!important;max-width:900px;margin:0 auto!important}
+.pull-by{margin-top:18px!important;font:600 12px var(--sans)!important;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-text)!important}
