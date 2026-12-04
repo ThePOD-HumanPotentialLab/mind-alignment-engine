@@ -174,7 +174,7 @@ def end_card(fr, t):
     u = ease((t - t0) / 0.6)
     panel = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(panel, 'RGBA')
     top = int(H - (H - 330) * u)
-    d.rounded_rectangle((50, top, W - 50, top + 1480), 60, fill=(255, 249, 238, 245))
+    d.rounded_rectangle((50, top, W - 50, top + PLAN.get('panel_h', 1340)), 60, fill=(255, 249, 238, 245))
     fr.alpha_composite(panel)
     d = ImageDraw.Draw(fr, 'RGBA')
     y = top + 20
@@ -183,12 +183,12 @@ def end_card(fr, t):
     ec = PLAN.get('end_lines', [])
     for i, (txt, sz, col, wt) in enumerate(ec):
         k = back((t - t0 - 0.5 - i * 0.18) / 0.4)
-        if k <= 0: y += sz * 1.3; continue
+        if k <= 0: y += sz * 1.45; continue
         ctext(d, W / 2, y, txt, F(sz * (0.7 + 0.3 * k), wt), tuple(col) + (int(255 * clamp(k)),))
-        y += sz * 1.3
+        y += sz * 1.45
     # pulsing CTA
     p = 1 + 0.05 * math.sin(t * 5)
-    bw, bh = 760 * p, 130 * p; by = top + 1300
+    bw, bh = 760 * p, 130 * p; by = y + 40
     d.rounded_rectangle((W / 2 - bw / 2, by, W / 2 + bw / 2, by + bh), int(bh / 2), fill=ORANGE + (255,))
     ctext(d, W / 2, by + bh / 2 - 34 * p, PLAN.get('cta', 'JOIN TODAY'), F(56 * p), WHITE + (255,))
     return fr
