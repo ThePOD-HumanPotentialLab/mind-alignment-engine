@@ -270,8 +270,9 @@ export async function speak(env, kind, p, context, fallback) {
       if (!fails.length) return { text, source: "optimizer" };
       note = fails.join("; ");
     } catch (e) {
+      note = String(e.message || e);
       break;
     }
   }
-  return { text: fallback, source: "fallback" };
+  return { text: fallback, source: "fallback", why: note };
 }

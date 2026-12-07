@@ -420,7 +420,7 @@ async function handleOptimizerAffirm(request, env) {
     if (c.row) return json({ success: true, text: c.row.output });
     if (!c.ok) return json({ success: false, error: "Affirmations are not available yet." }, 409);
     const said = await speak(env, "affirm", p, {}, "");
-    if (said.source === "fallback") return json({ success: false, error: "The Optimizer could not draft your affirmations just now. Please try again." }, 503);
+    if (said.source === "fallback") return json({ success: false, error: "The Optimizer could not draft your affirmations just now. Please try again.", why: said.why }, 503);
     await logOptimizer(env, p, "affirm", today, "", said.text, said.source);
     return json({ success: true, text: said.text });
   } catch (e) {
