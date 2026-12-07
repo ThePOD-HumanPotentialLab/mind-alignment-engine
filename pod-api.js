@@ -11,6 +11,9 @@ const PLANS = {
 // Bank details for transfer payments (the same account as the Blueprint).
 const BANK = { bank: "GTBank (Guaranty Trust Bank)", accountName: "POD Consulting Limited", accountNumber: "0670672999" };
 const POD_WHATSAPP = "2349168667061";
+// Card, bank transfer, USSD and international payments go through Selar until Paystack is live.
+const SELAR_URL = "https://selar.com/pod-founding";
+const MANUAL = "('bank transfer', 'selar')"; // payment channels confirmed by hand on the admin page
 
 const VOW = "I will keep the hour in unbroken silence for 21 consecutive days. If I break the silence, I return to Day 1.";
 const FAITH_MODES = ["Christian", "Islamic", "Neutral"];
@@ -48,14 +51,14 @@ function adminOk(request, env) {
 async function transferInfo(env, p) {
   if (!p || p.paid_at) return null;
   const t = await env.DB.prepare(
-    "SELECT reference, amount_kobo, currency, status FROM pod_payments WHERE participant_id = ? AND channel = 'bank transfer' AND status IN ('transfer_pending', 'transfer_claimed') ORDER BY created_at DESC LIMIT 1"
+    "SELECT reference, amount_kobo, currency, status, channel FROM pod_payments WHERE participant_id = ? AND channel IN " + MANUAL + " AND status IN ('transfer_pending', 'transfer_claimed') ORDER BY created_at DESC LIMIT 1"
   ).bind(p.id).first();
   if (!t) return null;
-  return { reference: t.reference, amount: t.amount_kobo / 100, currency: t.currency, claimed: t.status === "transfer_claimed", bank: BANK, whatsapp: POD_WHATSAPP };
+  return { reference: t.reference, amount: t.amount_kobo / 100, currency: t.currency, claimed: t.status === "transfer_claimed", channel: t.channel, selarUrl: SELAR_URL, bank: BANK, whatsapp: POD_WHATSAPP };
 }
 
 async function fullState(env, p) {
-  return { ...publicState(p), transfer: await transferInfo(env, p) };
+  return { ...publicState(p), email: p.email, transfer: await transferInfo(env, p) };
 }
 
 function normalise(text) {
@@ -147,23 +150,27 @@ async function handleJoin(request, env, url) {
       await env.DB.prepare("UPDATE pod_participants SET name = ? WHERE id = ?").bind(name, p.id).run();
     }
 
-    // Bank transfer: chosen by the participant, or the only way when Paystack is not set up
-    if (data?.method === "transfer" || !paystackKey(env)) {
+    // Selar or bank transfer, both confirmed by hand. Selar is the default while Paystack is not set up.
+    if (data?.method === "transfer" || data?.method === "selar" || !paystackKey(env)) {
+      const channel = data?.method === "transfer" ? "bank transfer" : "selar";
       const open = await transferInfo(env, { id: p.id });
+      if (open && open.channel !== channel && !open.claimed) {
+        await env.DB.prepare("UPDATE pod_payments SET channel = ? WHERE reference = ?").bind(channel, open.reference).run();
+      }
       if (!open) {
         let ref;
         for (let i = 0; i < 5 && !ref; i++) {
-          const candidate = "POD-T" + randomHex(3).toUpperCase();
+          const candidate = (channel === "selar" ? "POD-S" : "POD-T") + randomHex(3).toUpperCase();
           const taken = await env.DB.prepare("SELECT 1 FROM pod_payments WHERE reference = ?").bind(candidate).first();
           if (!taken) ref = candidate;
         }
         if (!ref) return json({ success: false, error: "Please try again." }, 500);
         await env.DB.prepare(
-          "INSERT INTO pod_payments (reference, participant_id, plan, amount_kobo, currency, status, created_at, channel) VALUES (?, ?, ?, ?, ?, 'transfer_pending', ?, 'bank transfer')"
-        ).bind(ref, p.id, planId, plan.amountKobo, plan.currency, new Date().toISOString()).run();
+          "INSERT INTO pod_payments (reference, participant_id, plan, amount_kobo, currency, status, created_at, channel) VALUES (?, ?, ?, ?, ?, 'transfer_pending', ?, ?)"
+        ).bind(ref, p.id, planId, plan.amountKobo, plan.currency, new Date().toISOString(), channel).run();
       }
       const fresh = await env.DB.prepare("SELECT * FROM pod_participants WHERE id = ?").bind(p.id).first();
-      return json({ success: true, token: fresh.token, method: "transfer", state: await fullState(env, fresh) });
+      return json({ success: true, token: fresh.token, method: channel === "selar" ? "selar" : "transfer", state: await fullState(env, fresh) });
     }
 
     const reference = "POD-" + randomHex(8).toUpperCase();
@@ -340,13 +347,16 @@ async function handleTransferSent(request, env) {
     const p = await getByToken(env, data?.token);
     if (!p) return json({ success: false, error: "Please open the POD again." }, 404);
     const res = await env.DB.prepare(
-      "UPDATE pod_payments SET status = 'transfer_claimed' WHERE participant_id = ? AND channel = 'bank transfer' AND status = 'transfer_pending'"
+      "UPDATE pod_payments SET status = 'transfer_claimed' WHERE participant_id = ? AND channel IN " + MANUAL + " AND status = 'transfer_pending'"
     ).bind(p.id).run();
     if (res.meta?.changes) {
-      const t = await env.DB.prepare("SELECT reference, amount_kobo FROM pod_payments WHERE participant_id = ? AND status = 'transfer_claimed' ORDER BY created_at DESC LIMIT 1").bind(p.id).first();
+      const t = await env.DB.prepare("SELECT reference, amount_kobo, channel FROM pod_payments WHERE participant_id = ? AND status = 'transfer_claimed' ORDER BY created_at DESC LIMIT 1").bind(p.id).first();
+      const viaSelar = t && t.channel === "selar";
       await notifyJosh(env, {
-        title: "POD: transfer to confirm",
-        message: firstName(p.name) + " says they have sent " + (t ? naira(t.amount_kobo / 100) + " with reference " + t.reference : "the POD fee") +
+        title: viaSelar ? "POD: Selar payment to confirm" : "POD: transfer to confirm",
+        message: viaSelar
+          ? firstName(p.name) + " (" + p.email + ") says they have paid for the POD on Selar.\nCheck your Selar sales for that email, then tap Confirm payment on the POD admin page (reference " + t.reference + ")."
+          : firstName(p.name) + " says they have sent " + (t ? naira(t.amount_kobo / 100) + " with reference " + t.reference : "the POD fee") +
           ".\nCheck GTBank, then tap Confirm payment on the POD admin page.",
         click: new URL(request.url).origin + "/pod-admin", tags: "bank"
       });
@@ -396,12 +406,12 @@ async function handleAdminConfirm(request, env) {
   const reference = String(data.reference || "").trim().toUpperCase().slice(0, 40);
   try {
   const payment = await env.DB.prepare(
-    "SELECT * FROM pod_payments WHERE reference = ? AND channel = 'bank transfer' AND status IN ('transfer_pending', 'transfer_claimed')"
+    "SELECT * FROM pod_payments WHERE reference = ? AND channel IN " + MANUAL + " AND status IN ('transfer_pending', 'transfer_claimed')"
   ).bind(reference).first();
   if (!payment) return json({ success: false, error: "No unconfirmed transfer with that reference." }, 404);
   const now = new Date().toISOString();
   await env.DB.batch([
-    env.DB.prepare("UPDATE pod_payments SET status = 'success', verified_at = ?, channel = 'bank transfer (confirmed by admin)' WHERE reference = ?").bind(now, reference),
+    env.DB.prepare("UPDATE pod_payments SET status = 'success', verified_at = ?, channel = ? WHERE reference = ?").bind(now, payment.channel + " (confirmed by admin)", reference),
     env.DB.prepare(
       "UPDATE pod_participants SET paid_at = COALESCE(paid_at, ?), plan = COALESCE(plan, ?), payment_reference = COALESCE(payment_reference, ?) WHERE id = ?"
     ).bind(now, payment.plan, reference, payment.participant_id)

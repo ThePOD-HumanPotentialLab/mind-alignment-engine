@@ -95,6 +95,7 @@ ol.plain{margin:6px 0 10px 22px}
     <p>The POD builds on the goal-setting assignment: your 50 goals in the possessive, sorted into 1, 5 and 10 years, and your top 5. If you have not done it yet, <a href="/reset">start with the 7-Day Mind Reset</a>.</p>
     <input id="name" type="text" placeholder="Your name" autocomplete="name">
     <input id="email" type="email" placeholder="Your email address" autocomplete="email">
+    <p class="small hidden" id="paidNote">Thank you for your payment. Enter the name and the email address you used on Selar, and we will open your place.</p>
     <button id="joinBtn" class="btn">Continue to payment</button>
     <p style="margin:6px 0 0" id="transferAltWrap" class="hidden"><button class="link" id="transferAlt">Prefer to pay by bank transfer?</button></p>
     <p class="msg" id="joinMsg" aria-live="polite"></p>
@@ -115,7 +116,11 @@ ol.plain{margin:6px 0 10px 22px}
   <h2 class="center" id="trTitle">Complete your place by bank transfer</h2>
   <div class="card">
     <p id="trLead">Transfer the amount below from your bank app. Use your reference as the narration, so we can match your payment to you.</p>
-    <div class="panel">
+    <div id="trSelarWrap" class="hidden">
+      <a class="btn" id="trSelarBtn" href="https://selar.com/pod-founding">Pay securely on Selar</a>
+      <p class="small" style="margin-top:10px">Card, bank transfer, USSD or international payment. Use the same email address you entered here.</p>
+    </div>
+    <div class="panel" id="trBankPanel">
       <div class="label" style="margin-top:0">Amount</div><p class="price" id="trAmount" style="margin-bottom:10px"></p>
       <div class="label">Bank</div><p id="trBank" style="margin-bottom:8px"></p>
       <div class="label">Account name</div><p id="trName" style="margin-bottom:8px"></p>
@@ -124,6 +129,7 @@ ol.plain{margin:6px 0 10px 22px}
     </div>
     <div id="trSendWrap">
       <button id="trSentBtn" class="btn">I have made the transfer</button>
+      <p style="margin:8px 0 0" id="trSwitchWrap"><button class="link" id="trSwitch">Prefer to pay by bank transfer?</button></p>
       <p class="small" style="margin-top:10px">Keep this page, or screenshot it. Your place is held while we confirm your payment.</p>
     </div>
     <div id="trWaitWrap" class="hidden">
