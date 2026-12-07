@@ -107,7 +107,7 @@ function handleConfig(env) {
     success: true,
     open: podOpen(env),
     payMode: paystackKey(env) ? "paystack" : "transfer",
-    checks: { switchOn: env.POD_OPEN === "true", keyPresent: !!paystackKey(env) },
+    checks: { switchOn: env.POD_OPEN === "true", keyPresent: !!paystackKey(env), optimizer: env.ANTHROPIC_API_KEY ? "anthropic" : env.OPENROUTER_API_KEY ? "openrouter" : "off" },
     plans: Object.entries(PLANS).map(([id, p]) => ({ id, name: p.name, amount: p.amountKobo / 100, currency: p.currency })),
     vow: VOW
   });
