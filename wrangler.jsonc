@@ -2,6 +2,9 @@
   "name": "mind-alignment-engine",
   "main": "./worker.js",
   "workers_dev": true,
+  "vars": {
+    "POD_OPEN": "true"
+  },
   "compatibility_date": "2026-09-19",
   "assets": {
     "directory": ".",

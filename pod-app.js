@@ -77,7 +77,9 @@
     if (!state.assignmentDeclared) return show("assignment");
     if (!state.mindprint) return show("mindprint");
     if (!state.vowTaken) return show("vowView");
-    var first = ((state.name || "").trim().split(/[\s,]+/)[0] || "").replace(/[^A-Za-z\u00C0-\u024F'-]/g, "");
+    var nm = (state.name || "").trim();
+    if (nm.indexOf(",") > -1) nm = nm.split(",").slice(1).join(" ").trim() || nm;
+    var first = (nm.split(/[\s,]+/)[0] || "").replace(/[^A-Za-z\u00C0-\u024F'-]/g, "");
     if (first) first = first.charAt(0).toUpperCase() + first.slice(1).toLowerCase();
     $("readyTitle").textContent = first ? "You are ready, " + first + "." : "You are ready.";
     $("readyHour").textContent = state.mindprint.chosenHour === "morning" ? "First thing in the morning, before the day begins." : "Last thing at night, as the final act of your day.";

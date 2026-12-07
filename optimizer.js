@@ -6,8 +6,13 @@
 const API_VERSION = "2023-06-01";
 const DEFAULT_MODEL = "claude-sonnet-5-5";
 
+/* The Optimizer runs on Claude, reached either directly through Anthropic
+   (ANTHROPIC_API_KEY) or through OpenRouter (OPENROUTER_API_KEY), which serves the
+   same Claude model and accepts cards and USDC. Anthropic is used when both are set. */
+const OPENROUTER_MODEL = "anthropic/claude-sonnet-5.5";
+
 export function optimizerOn(env) {
-  return !!env.ANTHROPIC_API_KEY && env.OPTIMIZER_ON !== "false";
+  return !!(env.ANTHROPIC_API_KEY || env.OPENROUTER_API_KEY) && env.OPTIMIZER_ON !== "false";
 }
 
 /* ---------- Safety (brief, section 11) ---------- */
@@ -89,8 +94,16 @@ const TONE = {
   Directive: "Preferred tone: Directive. Clear instructions, short and decisive."
 };
 
+// Goals typed in capitals are given to the coach in sentence case, so replies don't shout.
+function calm(g) {
+  g = String(g || "");
+  if (g !== g.toUpperCase() || !/[A-Z]/.test(g)) return g;
+  const s = g.toLowerCase().replace(/\bi\b/g, "I");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 function mindprint(p) {
-  const top5 = JSON.parse(p.top5 || "[]");
+  const top5 = JSON.parse(p.top5 || "[]").map(calm);
   return [
     `The participant (the Mindprint):`,
     `- First name: ${p.firstName || "not given"}`,
@@ -186,6 +199,7 @@ export function gate(kind, text, p, spec, context) {
   const quotes = text.match(/"([^"]{25,})"/g) || [];
   for (const q of quotes) {
     const inner = norm(q.slice(1, -1));
+    if (kind === "affirm" && /^(i|i'm|my|i am|i have|i will)\b/.test(inner)) continue; // the participant's own first-person affirmations
     const ok = APPROVED_QUOTES.some(a => norm(a[1]).includes(inner) || inner.includes(norm(a[1]))) || own.includes(inner);
     if (!ok) fails.push("contains a quotation that is not approved");
   }
@@ -206,16 +220,41 @@ export function gate(kind, text, p, spec, context) {
 
 /* ---------- Calling Claude ---------- */
 async function callClaude(env, system, messages, maxTokens) {
-  const base = env.ANTHROPIC_API_BASE || "https://api.anthropic.com";
-  const r = await fetch(base + "/v1/messages", {
+  if (env.ANTHROPIC_API_KEY) {
+    const base = env.ANTHROPIC_API_BASE || "https://api.anthropic.com";
+    const r = await fetch(base + "/v1/messages", {
+      method: "POST",
+      headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": API_VERSION, "content-type": "application/json" },
+      body: JSON.stringify({ model: env.OPTIMIZER_MODEL || DEFAULT_MODEL, max_tokens: maxTokens, system, messages }),
+      signal: AbortSignal.timeout(25000)
+    });
+    if (!r.ok) throw new Error("Optimizer API " + r.status);
+    const j = await r.json();
+    return (j.content || []).filter(c => c.type === "text").map(c => c.text).join("").trim();
+  }
+  // OpenRouter: OpenAI-style chat completions, same Claude model underneath.
+  const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
-    headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": API_VERSION, "content-type": "application/json" },
-    body: JSON.stringify({ model: env.OPTIMIZER_MODEL || DEFAULT_MODEL, max_tokens: maxTokens, system, messages }),
+    headers: {
+      "authorization": "Bearer " + env.OPENROUTER_API_KEY,
+      "content-type": "application/json",
+      "http-referer": "https://thepodafrica.com",
+      "x-title": "The POD Optimizer"
+    },
+    body: JSON.stringify({
+      model: env.OPENROUTER_MODEL || OPENROUTER_MODEL,
+      // Room for the model's brief internal thinking, which is never shown; the gate still enforces length.
+      max_tokens: maxTokens + 1500,
+      reasoning: { effort: "low", exclude: true },
+      messages: [{ role: "system", content: system }, ...messages],
+      provider: { data_collection: "deny" }
+    }),
     signal: AbortSignal.timeout(25000)
   });
   if (!r.ok) throw new Error("Optimizer API " + r.status);
   const j = await r.json();
-  return (j.content || []).filter(c => c.type === "text").map(c => c.text).join("").trim();
+  const c = j.choices?.[0]?.message?.content;
+  return (Array.isArray(c) ? c.map(x => x.text || "").join("") : String(c || "")).trim();
 }
 
 /* Write one Optimizer message.
@@ -241,8 +280,9 @@ export async function speak(env, kind, p, context, fallback) {
       if (!fails.length) return { text, source: "optimizer" };
       note = fails.join("; ");
     } catch (e) {
+      note = String(e.message || e);
       break;
     }
   }
-  return { text: fallback, source: "fallback" };
+  return { text: fallback, source: "fallback", why: note };
 }
