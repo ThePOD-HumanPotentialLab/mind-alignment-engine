@@ -34,7 +34,7 @@ td .btn{min-height:36px;padding:6px 14px;font-size:13px}
     <div class="stats" id="stats"></div>
     <div class="row" style="margin:0 0 14px"><button class="btn ghost" id="refresh">Refresh</button></div>
     <div class="tbl"><table><thead><tr><th>Payment</th><th>Action</th><th>Name</th><th>Email</th><th>Amount</th><th>Reference</th><th>Prepared</th><th>Joined</th></tr></thead><tbody id="rows"></tbody></table></div>
-    <p class="small" style="margin-top:10px">"Says sent" = the participant tapped "I have made the transfer". Check your GTBank account for the amount and the reference in the narration, then tap "Confirm payment". Their preparation opens straight away. "Not sent yet" = they chose bank transfer but have not said they paid. "Prepared" = vow taken, ready to begin.</p>
+    <p class="small" style="margin-top:10px">"Says paid on Selar" = they came back from Selar after paying: check your Selar sales for their email, then tap "Confirm payment". "Says sent" = the participant tapped "I have made the transfer". Check your GTBank account for the amount and the reference in the narration, then tap "Confirm payment". Their preparation opens straight away. "Not sent yet" = they chose bank transfer but have not said they paid. "Prepared" = vow taken, ready to begin.</p>
   </section>
 </main>
 <script>
@@ -45,8 +45,9 @@ td .btn{min-height:36px;padding:6px 14px;font-size:13px}
   var esc = function(s){ var d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; };
   function status(x){
     if (x.paid_at) return ["Paid", "ok"];
-    if (x.pay_status === "transfer_claimed") return ["Says sent", "res"];
-    if (x.pay_status === "transfer_pending") return ["Not sent yet", "no"];
+    var selar = (x.channel || "").indexOf("selar") === 0;
+    if (x.pay_status === "transfer_claimed") return [selar ? "Says paid on Selar" : "Says sent", "res"];
+    if (x.pay_status === "transfer_pending") return [selar ? "Went to Selar, not back yet" : "Not sent yet", "no"];
     if (x.pay_status === "initialized") return ["Started Paystack", "no"];
     return ["No payment", "no"];
   }
@@ -61,7 +62,7 @@ td .btn{min-height:36px;padding:6px 14px;font-size:13px}
       $("rows").innerHTML = r.rows.map(function(x){
         var l = status(x);
         var canConfirm = !x.paid_at && (x.pay_status === "transfer_claimed" || x.pay_status === "transfer_pending");
-        return "<tr><td class='" + l[1] + "'>" + l[0] + "</td><td>" + (canConfirm ? "<button class='btn' data-ref='" + esc(x.reference) + "'>Confirm payment</button>" : "") +
+        return "<tr><td class='" + l[1] + "'>" + l[0] + "</td><td>" + (canConfirm ? "<button class='btn' data-ch='" + esc(x.channel || "") + "' data-ref='" + esc(x.reference) + "'>Confirm payment</button>" : "") +
           "</td><td>" + esc(x.name) + "</td><td>" + esc(x.email) + "</td><td>" + naira(x.amount) + "</td><td>" + esc(x.reference) +
           "</td><td>" + (x.vow_at ? "Yes" : "") + "</td><td>" + esc((x.created_at || "").slice(0, 16).replace("T", " ")) + "</td></tr>";
       }).join("") || "<tr><td colspan='8' class='no'>No participants yet.</td></tr>";
@@ -72,7 +73,7 @@ td .btn{min-height:36px;padding:6px 14px;font-size:13px}
   $("rows").addEventListener("click", function(e){
     var ref = e.target.getAttribute && e.target.getAttribute("data-ref"); if (!ref) return;
     var row = e.target.closest("tr"), who = row ? row.children[2].textContent : ref;
-    if (!window.confirm("Confirm that ₦ payment from " + who + " with reference " + ref + " has arrived in your GTBank account?")) return;
+    if (!window.confirm((e.target.getAttribute("data-ch") || "").indexOf("selar") === 0 ? "Confirm that " + who + " has paid for the POD on Selar (check your Selar sales for their email)?" : "Confirm that ₦ payment from " + who + " with reference " + ref + " has arrived in your GTBank account?")) return;
     e.target.disabled = true;
     fetch("/api/pod/admin/confirm", { method: "POST", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ reference: ref }) })
       .then(function(r){ return r.json(); }).then(function(r){ if (!r.success) alert(r.error || "Could not update."); load(); });

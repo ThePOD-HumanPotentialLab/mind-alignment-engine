@@ -58,15 +58,28 @@
   }
 
   function showTransfer(t) {
+    var selar = t.channel === "selar";
     $("trAmount").textContent = "\u20A6" + Number(t.amount).toLocaleString("en-NG");
     $("trBank").textContent = t.bank.bank;
     $("trName").textContent = t.bank.accountName;
     $("trNumber").textContent = t.bank.accountNumber;
     $("trRef").textContent = t.reference;
-    $("trTitle").textContent = t.claimed ? "We are confirming your transfer" : "Complete your place by bank transfer";
+    $("trBankPanel").classList.toggle("hidden", selar);
+    $("trSelarWrap").classList.toggle("hidden", !selar || !!t.claimed);
+    $("trSelarBtn").href = t.selarUrl;
+    $("trSwitchWrap").classList.toggle("hidden", !selar);
+    $("trSentBtn").textContent = selar ? "I have paid on Selar" : "I have made the transfer";
+    $("trSentBtn").classList.toggle("ghost", selar);
+    $("trTitle").textContent = t.claimed ? "We are confirming your payment" : (selar ? "Complete your place" : "Complete your place by bank transfer");
+    $("trLead").textContent = selar
+      ? (t.claimed ? "Thank you. We are matching your Selar payment to your place." : "Pay ₦" + Number(t.amount).toLocaleString("en-NG") + " securely on Selar, then come back to this page. Selar will bring you back here after payment.")
+      : "Transfer the amount below from your bank app. Use your reference as the narration, so we can match your payment to you.";
+    $("trWaitWrap").querySelector("p").textContent = selar
+      ? "Thank you. We confirm payments by hand, usually within a few hours. As soon as yours is confirmed, this page opens your preparation."
+      : "Thank you. We confirm transfers by hand, usually within a few hours. As soon as yours is confirmed, this page opens your preparation.";
     $("trSendWrap").classList.toggle("hidden", !!t.claimed);
     $("trWaitWrap").classList.toggle("hidden", !t.claimed);
-    $("trWhatsApp").href = "https://wa.me/" + t.whatsapp + "?text=" + encodeURIComponent("Hello, here is my proof of payment for the POD. Reference: " + t.reference);
+    $("trWhatsApp").href = "https://wa.me/" + t.whatsapp + "?text=" + encodeURIComponent((selar ? "Hello, I have paid for the POD on Selar. Reference: " : "Hello, here is my proof of payment for the POD. Reference: ") + t.reference);
     say("trMsg", "");
     show("transfer");
   }
@@ -95,9 +108,10 @@
     if (!config || !config.open) return show("closed");
     var plan = config.plans[0];
     $("price").innerHTML = "₦" + plan.amount.toLocaleString("en-NG") + " <small>" + plan.name.replace(/^The POD \(|\)$/g, "") + " price</small>";
-    var transferOnly = config.payMode === "transfer";
-    $("joinBtn").textContent = transferOnly ? "Continue to bank transfer" : "Continue to payment";
-    $("transferAltWrap").classList.toggle("hidden", transferOnly);
+    var paidOnSelar = new URLSearchParams(window.location.search).get("paid") === "selar";
+    $("paidNote").classList.toggle("hidden", !paidOnSelar);
+    $("joinBtn").textContent = paidOnSelar ? "Open my place" : "Continue to secure payment";
+    $("transferAltWrap").classList.toggle("hidden", paidOnSelar);
     show("join");
   }
 
@@ -141,13 +155,32 @@
     });
   }
 
+  // Selar: hold a place, then send the buyer to Selar's checkout. Coming back with ?paid=selar marks it as paid, for us to confirm.
+  function joinBySelar(name, email, btn) {
+    var paidOnSelar = new URLSearchParams(window.location.search).get("paid") === "selar";
+    busy(btn, true, paidOnSelar ? "Opening your place…" : "Opening secure payment…");
+    post("/api/pod/join", { name: name, email: email, plan: config.plans[0].id, method: "selar" }).then(function (res) {
+      if (!res.success) { busy(btn, false); return say("joinMsg", res.error, true); }
+      store(TOKEN_KEY, res.token);
+      store(REF_KEY, null);
+      if (paidOnSelar) return claimSelar(res.state);
+      window.location.href = (res.state.transfer && res.state.transfer.selarUrl) || "https://selar.com/pod-founding";
+    });
+  }
+
+  function claimSelar(state) {
+    history.replaceState(null, "", "/pod");
+    if (!state.transfer || state.transfer.channel !== "selar" || state.transfer.claimed) return route(state);
+    post("/api/pod/transfer-sent", { token: read(TOKEN_KEY) }).then(function (res) { route(res.success ? res.state : state); });
+  }
+
   /* ---- Join ---- */
   $("joinBtn").addEventListener("click", function () {
     var name = $("name").value.trim(), email = $("email").value.trim();
     if (!name || !email) return say("joinMsg", "Please enter your name and email address.", true);
     say("joinMsg", "");
-    if (config.payMode === "transfer") return joinByTransfer(name, email, $("joinBtn"));
-    pay(name, email, $("joinBtn"), "joinMsg");
+    if (config.payMode === "paystack") return pay(name, email, $("joinBtn"), "joinMsg");
+    joinBySelar(name, email, $("joinBtn"));
   });
 
   $("transferAlt").addEventListener("click", function () {
@@ -157,6 +190,13 @@
   });
 
   /* ---- Bank transfer ---- */
+  $("trSwitch").addEventListener("click", function () {
+    var btn = $("trSwitch");
+    api("/api/pod/state?token=" + encodeURIComponent(read(TOKEN_KEY) || "")).then(function (s) {
+      if (!s.success || !s.state.email) return say("trMsg", "Please message us on WhatsApp and we will help you pay by transfer.", true);
+      joinByTransfer(s.state.name, s.state.email, btn);
+    });
+  });
   $("trSentBtn").addEventListener("click", function () {
     var btn = $("trSentBtn");
     busy(btn, true);
@@ -283,6 +323,7 @@
 
     api("/api/pod/state?token=" + encodeURIComponent(token)).then(function (s) {
       if (!s.success) { store(TOKEN_KEY, null); return startJoin(); }
+      if (params.get("paid") === "selar" && !s.state.paid) return claimSelar(s.state);
       if (!s.state.paid) {
         var ref = read(REF_KEY);
         if (ref) return verify(ref);
