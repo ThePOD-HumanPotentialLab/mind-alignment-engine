@@ -62,7 +62,7 @@ td .btn{min-height:36px;padding:6px 14px;font-size:13px}
       $("rows").innerHTML = r.rows.map(function(x){
         var l = status(x);
         var canConfirm = !x.paid_at && (x.pay_status === "transfer_claimed" || x.pay_status === "transfer_pending");
-        return "<tr><td class='" + l[1] + "'>" + l[0] + "</td><td>" + (canConfirm ? "<button class='btn' data-ref='" + esc(x.reference) + "'>Confirm payment</button>" : "") +
+        return "<tr><td class='" + l[1] + "'>" + l[0] + "</td><td>" + (canConfirm ? "<button class='btn' data-ch='" + esc(x.channel || "") + "' data-ref='" + esc(x.reference) + "'>Confirm payment</button>" : "") +
           "</td><td>" + esc(x.name) + "</td><td>" + esc(x.email) + "</td><td>" + naira(x.amount) + "</td><td>" + esc(x.reference) +
           "</td><td>" + (x.vow_at ? "Yes" : "") + "</td><td>" + esc((x.created_at || "").slice(0, 16).replace("T", " ")) + "</td></tr>";
       }).join("") || "<tr><td colspan='8' class='no'>No participants yet.</td></tr>";
@@ -73,7 +73,7 @@ td .btn{min-height:36px;padding:6px 14px;font-size:13px}
   $("rows").addEventListener("click", function(e){
     var ref = e.target.getAttribute && e.target.getAttribute("data-ref"); if (!ref) return;
     var row = e.target.closest("tr"), who = row ? row.children[2].textContent : ref;
-    if (!window.confirm(ref.indexOf("POD-S") === 0 ? "Confirm that " + who + " has paid for the POD on Selar (check your Selar sales for their email)?" : "Confirm that ₦ payment from " + who + " with reference " + ref + " has arrived in your GTBank account?")) return;
+    if (!window.confirm((e.target.getAttribute("data-ch") || "").indexOf("selar") === 0 ? "Confirm that " + who + " has paid for the POD on Selar (check your Selar sales for their email)?" : "Confirm that ₦ payment from " + who + " with reference " + ref + " has arrived in your GTBank account?")) return;
     e.target.disabled = true;
     fetch("/api/pod/admin/confirm", { method: "POST", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({ reference: ref }) })
       .then(function(r){ return r.json(); }).then(function(r){ if (!r.success) alert(r.error || "Could not update."); load(); });

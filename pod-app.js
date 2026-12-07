@@ -69,6 +69,7 @@
     $("trSelarBtn").href = t.selarUrl;
     $("trSwitchWrap").classList.toggle("hidden", !selar);
     $("trSentBtn").textContent = selar ? "I have paid on Selar" : "I have made the transfer";
+    $("trSentBtn").classList.toggle("ghost", selar);
     $("trTitle").textContent = t.claimed ? "We are confirming your payment" : (selar ? "Complete your place" : "Complete your place by bank transfer");
     $("trLead").textContent = selar
       ? (t.claimed ? "Thank you. We are matching your Selar payment to your place." : "Pay ₦" + Number(t.amount).toLocaleString("en-NG") + " securely on Selar, then come back to this page. Selar will bring you back here after payment.")
