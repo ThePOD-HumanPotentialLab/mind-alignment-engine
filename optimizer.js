@@ -191,6 +191,7 @@ export function gate(kind, text, p, spec, context) {
   const quotes = text.match(/"([^"]{25,})"/g) || [];
   for (const q of quotes) {
     const inner = norm(q.slice(1, -1));
+    if (kind === "affirm" && /^(i|i'm|my|i am|i have|i will)\b/.test(inner)) continue; // the participant's own first-person affirmations
     const ok = APPROVED_QUOTES.some(a => norm(a[1]).includes(inner) || inner.includes(norm(a[1]))) || own.includes(inner);
     if (!ok) fails.push("contains a quotation that is not approved");
   }
