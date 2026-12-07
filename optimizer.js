@@ -235,7 +235,9 @@ async function callClaude(env, system, messages, maxTokens) {
     },
     body: JSON.stringify({
       model: env.OPENROUTER_MODEL || OPENROUTER_MODEL,
-      max_tokens: maxTokens,
+      // Room for the model's brief internal thinking, which is never shown; the gate still enforces length.
+      max_tokens: maxTokens + 1500,
+      reasoning: { effort: "low", exclude: true },
       messages: [{ role: "system", content: system }, ...messages],
       provider: { data_collection: "deny" }
     }),
