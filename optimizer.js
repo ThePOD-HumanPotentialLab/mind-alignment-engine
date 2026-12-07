@@ -94,8 +94,16 @@ const TONE = {
   Directive: "Preferred tone: Directive. Clear instructions, short and decisive."
 };
 
+// Goals typed in capitals are given to the coach in sentence case, so replies don't shout.
+function calm(g) {
+  g = String(g || "");
+  if (g !== g.toUpperCase() || !/[A-Z]/.test(g)) return g;
+  const s = g.toLowerCase().replace(/\bi\b/g, "I");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 function mindprint(p) {
-  const top5 = JSON.parse(p.top5 || "[]");
+  const top5 = JSON.parse(p.top5 || "[]").map(calm);
   return [
     `The participant (the Mindprint):`,
     `- First name: ${p.firstName || "not given"}`,
