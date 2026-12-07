@@ -2,6 +2,7 @@ import { handlePod } from "./pod-api.js";
 import { handleBlueprint } from "./blueprint-api.js";
 import { handleGift } from "./gift-api.js";
 import { handleResetCalendar } from "./calendar.js";
+import { handleSurvey } from "./survey-api.js";
 import { handleResultsAdmin, alertNewResult, handleAssessmentEvent } from "./results-api.js";
 const LAGOS_OFFSET_MS = 60 * 60 * 1000; // Programme days follow Africa/Lagos time (UTC+1)
 
@@ -288,6 +289,7 @@ export default {
       case "/api/assessment/event": return handleAssessmentEvent(request, env);
               case "/api/reset/notify-pod": return handleResetNotifyPod(request, env);
     }
+    if (url.pathname === "/api/survey" || url.pathname === "/api/survey/admin") return handleSurvey(request, env, url);
     if (url.pathname.startsWith("/api/pod/")) return handlePod(request, env, url);
     if (url.pathname.startsWith("/api/blueprint/")) return handleBlueprint(request, env, url);
     if (url.pathname.startsWith("/api/daddy/")) return handleGift(request, env, url);

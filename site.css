@@ -313,3 +313,25 @@ a.shopcard:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(20,37,74
 @media(max-width:900px){.dhero-page .dhero-art{min-height:380px}}
 @media(max-width:560px){.dhero-page .dhero-art{min-height:300px}}
 .dhero-page .dhero-art .ph-badge{max-width:310px}
+/* survey */
+.survey-wrap .narrow{max-width:760px}
+.sv-h1{font-size:clamp(32px,4vw,48px);line-height:1.08;margin:8px 0 12px}
+.sv fieldset{border:0;padding:0;margin:18px 0 6px}
+.sv legend{font-weight:600;margin-bottom:8px;line-height:1.4}
+.sv legend small,.sv-sec small{font-weight:400;color:var(--muted,#6b6b6b)}
+.sv legend b,.sv label.f b{color:#b08a47}
+.sv-sec{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;color:var(--navy,#0b1733);margin:30px 0 4px;padding-top:18px;border-top:1px solid rgba(176,138,71,.35)}
+.sv-sec:first-of-type{border-top:0;margin-top:4px;padding-top:0}
+.sv label.chk{display:flex;gap:10px;align-items:flex-start;margin:7px 0;font-size:16px;line-height:1.4;cursor:pointer}
+.sv label.chk input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:#0b1733}
+.sv textarea,.sv input:not([type=checkbox]):not([type=radio]),.sv select{width:100%}
+.sv .nps{display:flex;flex-wrap:wrap;gap:6px}
+.sv .nps label{cursor:pointer}
+.sv .nps label{position:relative}
+.sv .nps input{position:absolute;opacity:0;width:1px!important;height:1px;left:0;top:0;margin:0}
+.sv .nps span{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid rgba(11,23,51,.25);border-radius:8px;font-weight:600}
+.sv .nps input:checked+span{background:#0b1733;color:#fff;border-color:#0b1733}
+.sv .nps input:focus-visible+span{outline:2px solid #b08a47}
+.sv .hp{position:absolute;left:-9999px}
+.sv .msg.error{color:#a12b2b}
+.hidden{display:none!important}
