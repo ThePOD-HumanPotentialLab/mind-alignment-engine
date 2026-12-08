@@ -387,3 +387,27 @@ a.shopcard:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(20,37,74
 .site .msband h2,.site .msflyer h1{color:#f3eee2}
 .site .msband p{color:#cfc8b6}.site .msband .eyebrow{color:#d7b57b}.site .msflyer .msf-q{color:#e9dcbc}.site .msflyer .msf-small{color:#cfc8b6}
 .site .msflyer .msf-q{font-family:var(--serif-display);font-size:clamp(21px,2.6vw,27px)}
+/* How we work (organisations) */
+.site main>section.howwork{background:linear-gradient(160deg,#0f1f42,#14254a 55%,#22365f)!important;color:#f3eee2}
+.site .howwork h2,.site .howwork h3{color:#f3eee2}
+.site .howwork .eyebrow{color:#d7b57b}
+.site .howwork .lead{color:#cfc8b6}
+.hw{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative;counter-reset:none}
+.hw::before{content:"";position:absolute;left:6%;right:6%;top:31px;height:1px;background:linear-gradient(90deg,transparent,#d7b57b,#d7b57b,transparent);opacity:.6}
+.hw li{position:relative;background:rgba(255,255,255,.05);border:1px solid rgba(215,181,123,.28);border-radius:20px;padding:22px 20px 20px;display:flex;flex-direction:column;transition:transform .25s,background .25s}
+.hw li:hover{transform:translateY(-4px);background:rgba(255,255,255,.08)}
+.hw-n{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#e9dcbc;color:#14254a;font:700 15px var(--sans);margin-bottom:16px;box-shadow:0 0 0 6px rgba(233,220,188,.12)}
+.hw h3{font-family:var(--serif-display);font-size:26px;margin:0 0 8px}
+.site .hw p{color:#cfc8b6;margin:0 0 16px;font-size:15px;line-height:1.55}
+.hw-get{margin-top:auto;border-top:1px solid rgba(215,181,123,.3);padding-top:12px;font-size:14px;color:#f3eee2}
+.hw-get b{display:block;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#d7b57b;margin-bottom:3px}
+@media(max-width:900px){.hw{grid-template-columns:1fr 1fr}.hw::before{display:none}}
+@media(max-width:560px){.hw{grid-template-columns:1fr}}
+/* About: purpose, vision, beliefs */
+.pv-item{margin:14px 0 0;padding:16px 18px;border-left:3px solid #b08a4e;background:var(--card,#fffdf7);border-radius:0 14px 14px 0}
+.pv-item .eyebrow{display:block;margin-bottom:4px}
+.pv-item p{margin:0}
+.beliefs{list-style:none;margin:14px 0 14px;padding:0;display:grid;gap:10px}
+.beliefs li{padding:14px 18px;background:var(--card,#fffdf7);border:1px solid var(--line,rgba(20,37,74,.1));border-radius:14px;line-height:1.5}
+.beliefs b{color:var(--ink,#14254a)}
+.hw::before{display:none}
