@@ -3,5 +3,6 @@ Disallow: /results-admin
 Disallow: /blueprint-admin
 Disallow: /pod-admin
 Disallow: /survey-admin
+Disallow: /intro-admin
 Disallow: /api/
 Sitemap: https://thepodafrica.com/sitemap.xml

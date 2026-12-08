@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex">
+<title>Intro sign-ups | The POD</title>
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="stylesheet" href="/garden.css">
+<style>
+.wrap{width:min(1000px,100%)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat span{font-size:12px;color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.box h2{font-size:20px;margin:0 0 8px}
+.resp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.resp h3{margin:0 0 2px;font-size:18px}
+.resp .m{font-size:12px;color:var(--muted)}
+.resp .g{margin:8px 0 0;white-space:pre-wrap;font-style:italic}
+.resp .acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.resp .acts .btn{padding:8px 14px;font-size:14px;margin:0}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.bar .btn{margin:0}
+.done{font-size:12px;color:#2e6b3a}
+.goals li{margin:6px 0}
+select,input[type=url]{max-width:100%}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/"><img src="/brand/logo-horizontal.png" alt="The POD"></a><div class="context">Intro sign-ups</div></header>
+<main class="wrap">
+  <form id="login" class="card" style="max-width:420px;margin:30px auto">
+    <label class="label" for="key" style="display:block;margin-top:0">Admin key</label>
+    <input id="key" type="password" autocomplete="current-password">
+    <button class="btn" type="submit">Open</button>
+    <p class="msg" id="msg"></p>
+  </form>
+  <div id="view" class="hidden">
+    <p class="small" id="when" style="margin-top:16px"></p>
+    <div class="stats" id="stats"></div>
+
+    <div class="box">
+      <h2>1. Meeting link</h2>
+      <p class="small">Paste the Google Meet or Zoom link once. Everyone joins through <strong>thepodafrica.com/intro/join</strong>, which opens the meeting from 6:30pm on Monday.</p>
+      <div class="bar"><input id="link" type="url" placeholder="https://meet.google.com/..." style="flex:1;min-width:240px"><button class="btn" id="saveLink" type="button">Save link</button></div>
+      <p class="msg" id="linkMsg"></p>
+    </div>
+
+    <div class="box">
+      <h2>2. Message people</h2>
+      <p class="small">Choose a message, then tap a person's WhatsApp button below. Their name is filled in for you; just press send.</p>
+      <select id="tpl"></select>
+      <p class="small" id="tplPreview" style="white-space:pre-wrap;margin-top:8px"></p>
+      <div class="bar"><button class="btn ghost" id="copyNums" type="button">Copy all numbers (for a broadcast list)</button><button class="btn ghost" id="csv" type="button">Download CSV</button><button class="btn ghost" id="refresh" type="button">Refresh</button></div>
+      <p class="msg" id="copyMsg"></p>
+    </div>
+
+    <div class="box">
+      <h2>3. What people want to change</h2>
+      <p class="small">Read these before Monday to shape the reflection and your examples.</p>
+      <ul class="goals" id="goals"></ul>
+    </div>
+
+    <div class="bar"><strong>People</strong>
+      <select id="filter"><option value="all">Everyone</option><option value="came">Attended</option><option value="missed">Did not attend</option><option value="todo">Not yet sent this message</option></select>
+    </div>
+    <div id="list"></div>
+  </div>
+</main>
+<script>
+(function(){
+  var key=""; try{key=sessionStorage.getItem("podk")||"";}catch(e){}
+  var $=function(i){return document.getElementById(i);}, rows=[], data={};
+  var esc=function(s){var d=document.createElement("div");d.textContent=s==null?"":String(s);return d.innerHTML;};
+  var first=function(n){return String(n||"").trim().split(/\s+/)[0]||"there";};
+  var JOIN="thepodafrica.com/intro/join";
+  var T=[
+    ["confirm","Confirmation (send soon after they register)","Hi {first}, it's Josh. Thank you for saving your place at the free MAHPP introduction on Monday 14 December, 7 to 8pm (WAT). Your joining link is "+JOIN+" and it opens from 6:30pm on Monday. Looking forward to seeing you."],
+    ["morning","Monday morning reminder","Good morning {first}. Tonight at 7pm (WAT): the free MAHPP introduction. Join here: "+JOIN+" (opens from 6:30pm). Bring a pen and paper; we'll write together. See you there. Josh"],
+    ["soon","15 minutes before","{first}, we start in 15 minutes. Join here: "+JOIN],
+    ["thanks","Thank-you (attended)","Thank you for joining tonight, {first}. I hope the reflection gave you something to act on this week. MAHPP starts on Monday 4 January with 12 places, and you can see the details and enrol at thepodafrica.com/mahpp. Reply here with any questions; I'm happy to talk it through. Josh"],
+    ["missed","We missed you (did not attend)","Hi {first}, we missed you at tonight's MAHPP introduction. Would you like a short summary of what we covered, or the details of MAHPP, which starts on Monday 4 January? thepodafrica.com/mahpp. Josh"]
+  ];
+  $("tpl").innerHTML=T.map(function(t){return "<option value='"+t[0]+"'>"+esc(t[1])+"</option>";}).join("");
+  function tpl(){var k=$("tpl").value;for(var i=0;i<T.length;i++)if(T[i][0]===k)return T[i];return T[0];}
+  function sent(x,k){return (x.contacted||"").split(",").indexOf(k)>=0;}
+  function render(){
+    var t=tpl(); $("tplPreview").textContent=t[2].replace("{first}","[Name]");
+    var f=$("filter").value;
+    var list=rows.filter(function(x){return f==="all"||(f==="came"&&x.attended)||(f==="missed"&&!x.attended)||(f==="todo"&&!sent(x,t[0]));});
+    $("list").innerHTML=list.map(function(x){
+      var wa="https://wa.me/"+x.whatsapp+"?text="+encodeURIComponent(t[2].replace("{first}",first(x.name)));
+      return "<div class='resp'><h3>"+esc(x.name)+"</h3><div class='m'>+"+esc(x.whatsapp)+(x.email?" · "+esc(x.email):"")+" · registered "+esc((x.created_at||"").slice(5,16).replace("T"," "))+(x.heard?" · "+esc(x.heard):"")+"</div>"+
+        (x.goal?"<p class='g'>“"+esc(x.goal)+"”</p>":"")+
+        "<div class='acts'><a class='btn' target='_blank' rel='noopener' data-send='"+x.id+"' href='"+wa+"'>WhatsApp "+esc(first(x.name))+"</a>"+
+        (sent(x,t[0])?"<span class='done'>✓ sent</span>":"")+
+        "<label class='chk'><input type='checkbox' data-att='"+x.id+"'"+(x.attended?" checked":"")+"> Attended</label></div></div>";
+    }).join("")||"<p>No one here yet.</p>";
+  }
+  function load(){
+    fetch("/api/intro/admin",{headers:{Authorization:"Bearer "+key}}).then(function(r){return r.json();}).then(function(r){
+      if(!r.success){$("msg").textContent=r.error||"Could not open.";$("login").classList.remove("hidden");$("view").classList.add("hidden");return;}
+      try{sessionStorage.setItem("podk",key);}catch(e){}
+      data=r; rows=r.rows; $("login").classList.add("hidden"); $("view").classList.remove("hidden");
+      $("when").textContent=r.event.title+": "+r.event.label;
+      if(document.activeElement!==$("link")) $("link").value=r.meet_link||"";
+      var came=rows.filter(function(x){return x.attended;}).length, goals=rows.filter(function(x){return x.goal;});
+      var heard={}; rows.forEach(function(x){if(x.heard)heard[x.heard]=(heard[x.heard]||0)+1;});
+      var top=Object.keys(heard).sort(function(a,b){return heard[b]-heard[a];})[0];
+      $("stats").innerHTML=[[rows.length,"registered"],[came,"attended"],[goals.length,"shared what they want to change"],[top?heard[top]:0,top?"heard via "+top:"no source yet"]]
+        .map(function(s){return "<div class='stat'><b>"+s[0]+"</b><span>"+esc(s[1])+"</span></div>";}).join("");
+      $("goals").innerHTML=goals.map(function(x){return "<li>“"+esc(x.goal)+"” <span class='small'>("+esc(first(x.name))+")</span></li>";}).join("")||"<li>No answers yet.</li>";
+      render();
+    });
+  }
+  function post(body,cb){fetch("/api/intro/admin",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+key},body:JSON.stringify(body)}).then(function(r){return r.json();}).then(cb);}
+  $("login").addEventListener("submit",function(e){e.preventDefault();key=$("key").value.trim();load();});
+  $("refresh").addEventListener("click",load);
+  $("tpl").addEventListener("change",render); $("filter").addEventListener("change",render);
+  $("saveLink").addEventListener("click",function(){
+    $("linkMsg").textContent="Saving…";
+    post({meet_link:$("link").value.trim()},function(r){$("linkMsg").textContent=r.success?"Saved. thepodafrica.com/intro/join will open it from 6:30pm on Monday.":(r.error||"Could not save.");});
+  });
+  $("list").addEventListener("click",function(e){
+    var a=e.target.closest("[data-send]"); if(!a) return;
+    var id=+a.getAttribute("data-send"), k=tpl()[0], x=rows.filter(function(r){return r.id===id;})[0]; if(!x) return;
+    if(!sent(x,k)){x.contacted=(x.contacted?x.contacted+",":"")+k; post({id:id,contacted:x.contacted},function(){}); setTimeout(render,300);}
+  });
+  $("list").addEventListener("change",function(e){
+    var c=e.target.closest("[data-att]"); if(!c) return;
+    var id=+c.getAttribute("data-att"); rows.forEach(function(x){if(x.id===id)x.attended=c.checked?1:0;});
+    post({id:id,attended:c.checked},function(){});
+  });
+  $("copyNums").addEventListener("click",function(){
+    var nums=rows.map(function(x){return "+"+x.whatsapp;}).join("\n");
+    (navigator.clipboard?navigator.clipboard.writeText(nums):Promise.reject()).then(function(){$("copyMsg").textContent=rows.length+" numbers copied.";},function(){$("copyMsg").textContent=nums;});
+  });
+  $("csv").addEventListener("click",function(){
+    var cols=["id","created_at","name","whatsapp","email","goal","heard","source","attended","contacted"];
+    var cell=function(v){v=v==null?"":String(v);return '"'+v.replace(/"/g,'""')+'"';};
+    var csv=[cols.join(",")].concat(rows.map(function(x){return cols.map(function(c){return cell(x[c]);}).join(",");})).join("\n");
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download="mahpp-intro-signups.csv";a.click();
+  });
+  if(key) load();
+})();
+</script>
+</body>
+</html>
