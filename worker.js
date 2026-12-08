@@ -265,7 +265,7 @@ async function routeDaddy(request, env, url) {
   }
   // The 2027 Blueprint did not hold; its page now points to MAHPP (the admin page and API stay)
   if (url.pathname === "/blueprint" || url.pathname === "/blueprint.html") {
-    return Response.redirect(url.origin + "/mahpp", 302);
+    return Response.redirect(url.origin + "/mahpp", 301);
   }
   // The Mind Alignment Index moved from "/" to "/mind-alignment"; old shared links (/?ref=...) follow it
   if (url.pathname === "/" && url.searchParams.has("ref")) {

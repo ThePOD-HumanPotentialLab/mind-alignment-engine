@@ -411,3 +411,4 @@ a.shopcard:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(20,37,74
 .beliefs li{padding:14px 18px;background:var(--card,#fffdf7);border:1px solid var(--line,rgba(20,37,74,.1));border-radius:14px;line-height:1.5}
 .beliefs b{color:var(--ink,#14254a)}
 .hw::before{display:none}
+.site h1.h1-eyebrow{font-size:12px;line-height:1.4;margin:0 0 14px;font-family:var(--sans);font-weight:600}
