@@ -14,3 +14,5 @@ prescriptions.js
 notify.js
 results-api.js
 gift-api.js
+
+survey-api.js
