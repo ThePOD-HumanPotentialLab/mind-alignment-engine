@@ -3,7 +3,7 @@ import { handleBlueprint } from "./blueprint-api.js";
 import { handleGift } from "./gift-api.js";
 import { handleResetCalendar } from "./calendar.js";
 import { handleSurvey } from "./survey-api.js";
-import { handleIntro } from "./intro-api.js";
+import { handleIntro, introSchedule } from "./intro-api.js";
 import { handleResultsAdmin, alertNewResult, handleAssessmentEvent } from "./results-api.js";
 const LAGOS_OFFSET_MS = 60 * 60 * 1000; // Programme days follow Africa/Lagos time (UTC+1)
 
@@ -275,6 +275,9 @@ async function routeDaddy(request, env, url) {
   return null;
 }
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(introSchedule(env));
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
     const daddy = await routeDaddy(request, env, url);

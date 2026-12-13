@@ -2,6 +2,7 @@
   "name": "mind-alignment-engine",
   "main": "./worker.js",
   "workers_dev": true,
+  "triggers": { "crons": ["*/5 * * * *"] },
   "vars": {
     "POD_OPEN": "true"
   },
