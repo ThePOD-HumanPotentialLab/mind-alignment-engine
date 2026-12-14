@@ -2,6 +2,7 @@
    /intro (page) posts to /api/intro. Josh sees everyone on /intro-admin, sets the meeting link there,
    and every registrant joins through one fixed address, /intro/join, which forwards to that link. */
 import { notifyJosh, firstName } from "./notify.js";
+import { sendMail, letter } from "./mail.js";
 
 export const INTRO = {
   id: "mahpp-intro-2026-12-14",
@@ -57,7 +58,7 @@ async function register(request, env, url) {
   const email = clip(d.email, 120).toLowerCase();
   if (name.length < 2) return json({ success: false, error: "Please enter your name." }, 400);
   if (!phone) return json({ success: false, error: "Please enter a WhatsApp number we can reach, for example 0803 123 4567." }, 400);
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json({ success: false, error: "Please check your email address, or leave it blank." }, 400);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json({ success: false, error: "Please enter your email address, so we can send your joining link and reminders." }, 400);
   if (Date.now() > INTRO.endMs) return json({ success: false, error: "This session has already taken place. Message us on WhatsApp to hear about the next one." }, 400);
   const now = new Date().toISOString();
   const existing = await env.DB.prepare("SELECT id FROM intro_registrations WHERE event = ? AND whatsapp = ?").bind(INTRO.id, phone).first();
@@ -69,6 +70,8 @@ async function register(request, env, url) {
   }
   await env.DB.prepare(`INSERT INTO intro_registrations (event, created_at, name, whatsapp, email, goal, heard, source)
     VALUES (?,?,?,?,?,?,?,?)`).bind(INTRO.id, now, name, phone, email, clip(d.goal, 1000), clip(d.heard, 60), clip(d.source, 60)).run();
+  const row = await env.DB.prepare("SELECT * FROM intro_registrations WHERE event = ? AND whatsapp = ?").bind(INTRO.id, phone).first();
+  if (row) await sendStep(env, row, "confirm");
   const n = await env.DB.prepare("SELECT COUNT(*) c FROM intro_registrations WHERE event = ?").bind(INTRO.id).first();
   await notifyJosh(env, {
     title: "New sign-up: MAHPP intro (" + (n ? n.c : "?") + " so far)",
@@ -149,5 +152,56 @@ export async function handleIntro(request, env, url) {
     return json({ success: false, error: "Not found." }, 404);
   } catch (e) {
     return json({ success: false, error: "Something went wrong. Please try again, or message us on WhatsApp." }, 500);
+  }
+}
+
+/* Automatic emails: a confirmation on sign-up, a reminder at 8am on the day, and one 15 minutes before.
+   Each one sent is recorded in "contacted" (confirm-email, morning-email, soon-email), so nobody gets it twice. */
+const JOIN = "https://thepodafrica.com/intro/join";
+const STEPS = {
+  confirm: f => ({ subject: "Your place is saved: free MAHPP introduction, Monday 7pm", ...letter([
+    "Hi " + f + ",",
+    "Thank you for saving your place at the free introduction to the Mind Alignment & Human Potential Program, on Monday 14 December, 7 to 8pm (WAT), online.",
+    "Your joining link is thepodafrica.com/intro/join. It opens from 6:30pm on Monday, so keep this email. Bring a pen and paper; we'll write together.",
+    "I'm looking forward to seeing you."
+  ], { label: "Add it to my calendar", href: "https://thepodafrica.com/intro/calendar.ics" }) }),
+  morning: f => ({ subject: "Tonight at 7pm: your free MAHPP introduction", ...letter([
+    "Good morning " + f + ",",
+    "A quick reminder: the free MAHPP introduction is tonight, 7 to 8pm (WAT).",
+    "Join from your phone or laptop at thepodafrica.com/intro/join. The room opens from 6:30pm. Have a pen and paper ready.",
+    "See you tonight."
+  ], { label: "My joining link", href: JOIN }) }),
+  soon: f => ({ subject: "We start in 15 minutes", ...letter([
+    f + ", we start in 15 minutes.",
+    "Tap the button below to join. Bring a pen and paper."
+  ], { label: "Join now", href: JOIN }) })
+};
+
+async function sendStep(env, row, step) {
+  const tag = step + "-email";
+  if (!row.email || String(row.contacted || "").split(",").includes(tag)) return false;
+  const m = STEPS[step](firstName(row.name));
+  const ok = await sendMail(env, { to: row.email, subject: m.subject, text: m.text, html: m.html });
+  if (ok) {
+    const contacted = (row.contacted ? row.contacted + "," : "") + tag;
+    await env.DB.prepare("UPDATE intro_registrations SET contacted = ? WHERE id = ?").bind(contacted, row.id).run();
+    row.contacted = contacted;
+  }
+  return ok;
+}
+
+/* Runs every 5 minutes from the Cloudflare schedule (see wrangler.jsonc). */
+export async function introSchedule(env) {
+  if (!env.RESEND_API_KEY) return;
+  await ensureTables(env);
+  const now = Date.now();
+  if (now > INTRO.endMs) return;
+  const { results } = await env.DB.prepare("SELECT * FROM intro_registrations WHERE event = ? AND email <> ''").bind(INTRO.id).all();
+  const morningAt = INTRO.startMs - 11 * 3600e3;      // 8am in Lagos
+  const soonAt = INTRO.startMs - 15 * 60e3;           // 6:45pm
+  for (const row of results || []) {
+    if (now < INTRO.startMs) await sendStep(env, row, "confirm");
+    if (now >= morningAt && now < soonAt && Date.parse(row.created_at) < morningAt) await sendStep(env, row, "morning");
+    if (now >= soonAt && now < INTRO.startMs + 20 * 60e3) await sendStep(env, row, "soon");
   }
 }
