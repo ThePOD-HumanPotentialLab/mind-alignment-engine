@@ -23,6 +23,7 @@
 <link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/garden.css">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/spotlight.css">
 <script>(function(){var h=new Date().getHours();if(h>=18||h<5)document.documentElement.classList.add("night")})();</script>
 <script src="/garden-art.js" defer></script>
 
@@ -36,6 +37,34 @@
 <nav class="menu" id="menu" aria-label="Main"><a href="/programmes" aria-current="page">Start here</a><a href="/pod">The POD</a><a href="/mahpp">MAHPP</a><a href="/books">Books</a><a href="/watch">Watch</a><a href="/about">About</a><a href="/organisations">For organizations</a><a class="cta" href="/mind-alignment">Take the Free Index</a></nav>
 </div></header>
 <main id="main">
+<section class="spot" aria-roledescription="carousel" aria-label="Featured">
+<div class="spot-track">
+<div class="spot-slide on" role="group" aria-roledescription="slide" aria-label="1 of 3">
+ <div><span class="spot-eyebrow">New · Nigerian edition</span>
+ <h2>Start your <em>HR career</em> with a plan.</h2>
+ <p>HR Generalist Intensive is a 3-day, self-paced crash course for new HR generalists: SOPs, templates and real Nigerian case practice, for any industry.</p>
+ <div class="spot-row"><a class="sbtn" href="/hr-generalist-intensive">Get the ebook · ₦20,000</a><a class="sbtn ghost" href="/hr-generalist-intensive#inside">See what's inside</a></div></div>
+ <div class="spot-art"><img src="/brand/shop/spotlight-book.webp" alt="HR Generalist Intensive ebook cover" width="367" height="640" loading="eager" decoding="async"></div>
+</div>
+<div class="spot-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
+ <div><span class="spot-eyebrow">For HR leaders</span>
+ <h2>Onboarding a new HR officer? <em>Give them a head start.</em></h2>
+ <p>Team licences let your whole HR team learn from the same practical playbook. Invoice-based, with your organization's name on every copy.</p>
+ <div class="spot-row"><a class="sbtn" href="https://wa.me/2349168667061?text=Hello%2C%20I'd%20like%20a%20team%20licence%20for%20the%20HR%20Generalist%20Intensive%20for%20my%20organization." tabindex="-1">Ask about a team licence</a><a class="sbtn ghost" href="/hr-generalist-intensive" tabindex="-1">View the book</a></div></div>
+ <div class="spot-art"><img src="/brand/shop/spotlight-book.webp" alt="" width="367" height="640" loading="lazy" decoding="async"></div>
+</div>
+<div class="spot-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+ <div><span class="spot-eyebrow">Partners welcome</span>
+ <h2>Reach new HR professionals <em>with us.</em></h2>
+ <p>Training firms, HR communities, universities and recruiters: partner with the HR Generalist Intensive through referral, reseller or joint programmes.</p>
+ <div class="spot-row"><a class="sbtn" href="https://wa.me/2349168667061?text=Hello%2C%20I'd%20like%20to%20partner%20on%20the%20HR%20Generalist%20Intensive." tabindex="-1">Become a partner</a></div></div>
+ <div class="spot-art"><div class="spot-big">Let's<br>partner<small>Referral · Reseller · Joint</small></div></div>
+</div>
+</div>
+<div class="spot-ctl" role="group" aria-label="Choose slide"><button class="spot-dot" aria-label="Slide 1" aria-current="true"></button><button class="spot-dot" aria-label="Slide 2" aria-current="false"></button><button class="spot-dot" aria-label="Slide 3" aria-current="false"></button></div>
+<div class="spot-arrows"><button class="spot-prev" aria-label="Previous slide">‹</button><button class="spot-next" aria-label="Next slide">›</button></div>
+</section>
+
 
 <section class="dhero dhero-page"><div class="wrap dhero-grid"><div class="dhero-copy">
   <div class="eyebrow">Start here</div>
@@ -104,5 +133,6 @@ P.querySelector(".promo-x").onclick=function(){P.classList.remove("in");setTimeo
 <script>
 (function(){var b=document.querySelector(".menu-toggle"),m=document.getElementById("menu");b.addEventListener("click",function(){var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o);b.textContent=o?"Close":"Menu"});document.getElementById("yr").textContent=new Date().getFullYear();})();
 </script>
+<script src="/spotlight.js" defer></script>
 </body>
 </html>
