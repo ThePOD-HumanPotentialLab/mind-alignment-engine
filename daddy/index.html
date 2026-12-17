@@ -151,6 +151,8 @@
   .plan .save{display:inline-block;margin-top:8px;background:#E6F5F4;color:var(--teal);font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
   .seats{margin-top:10px;font-size:14px;font-weight:700;color:var(--teal)}
   .counter{margin:0 0 18px}
+  .counter .limit{margin:0;padding:10px 14px;border-radius:12px;background:#E6F5F4;color:var(--navy);font-size:15px;line-height:1.4}
+  .counter .limit strong{color:var(--teal)}
   .counter .bar{height:12px;background:#E6F5F4;border-radius:999px;overflow:hidden}
   .counter .fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width 1.2s ease}
   .counter .left{display:flex;justify-content:space-between;margin-top:8px;font-size:14px;font-weight:800;color:var(--navy)}
@@ -380,11 +382,9 @@
           <div class="per">for the full year</div>
           <p class="note">Our thank-you to the first 500 families who believe in this before launch. Everything in the Full Year, at the founding price.</p>
           <div class="counter" id="foundingCounter" aria-live="polite">
-            <div class="bar"><div class="fill"></div></div>
-            <div class="left"><span class="taken">0 families joined</span><span class="remain">500 spots left</span></div>
+            <p class="limit"><strong>Only 500 families get this price.</strong> <span data-ngn="After that, it's ₦20,000." data-usd="After that, it's $30.">After that, it's ₦20,000.</span></p>
           </div>
           <a class="btn btn-navy" data-link="founding" href="#">Become a founding family</a>
-          <div class="seats">Limited to the first 500 families</div>
         </div>
       </div>
       <p class="pay-note">🔒 You'll pay securely on Selar, by card or bank transfer. Your devotional arrives by email straight away.</p>
@@ -521,7 +521,7 @@
   });
 
   // ===== Founding Family counter =====
-  // Update FOUNDING_SOLD with the number of Founding Family sales shown in Selar.
+  // The sold number is not shown on the page. Set FOUNDING_SOLD to 500 (from Selar) to close the offer.
   // At FOUNDING_LIMIT the offer closes on this page automatically.
   const FOUNDING_SOLD  = 1;
   const FOUNDING_LIMIT = 500;
@@ -529,10 +529,6 @@
     const sold = Math.max(0, Math.min(FOUNDING_SOLD, FOUNDING_LIMIT));
     const left = FOUNDING_LIMIT - sold;
     const box  = document.getElementById("foundingCounter");
-    box.querySelector(".taken").textContent  = sold === 1 ? "1 family joined" : sold.toLocaleString() + " families joined";
-    box.querySelector(".remain").textContent = left === 0 ? "All spots taken" : (left === 1 ? "1 spot left" : left.toLocaleString() + " spots left");
-    const fill = box.querySelector(".fill");
-    requestAnimationFrame(() => setTimeout(() => { fill.style.width = Math.max(sold ? 3 : 0, sold / FOUNDING_LIMIT * 100) + "%"; }, 300));
     if (left === 0) {
       const plan = box.closest(".plan");
       plan.classList.add("full");
@@ -540,7 +536,7 @@
       const btn = plan.querySelector(".btn");
       btn.textContent = "Founding spots are full";
       btn.removeAttribute("href"); btn.removeAttribute("data-link");
-      plan.querySelector(".seats").textContent = "Thank you, founding families! The Full Year is still open.";
+      box.innerHTML = '<p class="limit">Thank you, founding families! The Full Year is still open.</p>';
       document.querySelectorAll('a[href="#founding"]').forEach(a => { a.textContent = "Join 5 Minutes with Daddy"; a.setAttribute("href", "#join"); });
       const fc = document.querySelector("#finalCta .final-copy");
       if (fc) fc.textContent = "Our 500 founding families are in. Join them and start the year with your children, side by side.";
