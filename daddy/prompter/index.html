@@ -36,6 +36,7 @@ input[type=range]{width:110px;accent-color:var(--acc)}
 #start p,#done p{color:#ccc;font-size:15px;line-height:1.5;margin:0;max-width:420px}
 .big{background:var(--acc);color:#000;font-size:17px;padding:0 26px;min-height:54px;border-radius:14px}
 #done{display:none}
+#lvl{width:160px;height:6px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}#lvl i{display:block;height:100%;width:0;background:#34c759;transition:width .08s}
 #done video{width:min(70vw,320px);aspect-ratio:9/16;border-radius:14px;background:#222;object-fit:cover}
 #err{color:#ff8a80;font-size:14px;max-width:420px}
 </style>
@@ -59,6 +60,7 @@ input[type=range]{width:110px;accent-color:var(--acc)}
     <label>Speed <input id="speed" type="range" min="10" max="90" value="34"></label>
     <label>Size <input id="size" type="range" min="20" max="44" value="28"></label>
   </div>
+  <div id="lvl" title="Microphone level"><i></i></div>
   <button id="go" aria-label="Record">REC</button>
 </div>
 
@@ -149,12 +151,14 @@ $('practice').onclick=()=>{if(recording)return;if(running){scroll(false);$('prac
 box.style.pointerEvents='auto';box.onclick=()=>{if(y>0||running)scroll(!running)};
 async function enable(){
  try{
-  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true},video:{facingMode:'user',width:{ideal:1080},height:{ideal:1920},aspectRatio:{ideal:9/16},frameRate:{ideal:30}}});
-  cam.srcObject=stream;$('start').style.display='none';
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1},video:{facingMode:'user',width:{ideal:1080},height:{ideal:1920},aspectRatio:{ideal:9/16},frameRate:{ideal:30}}});
+  cam.srcObject=stream;$('start').style.display='none';meter();
   try{wake=await navigator.wakeLock.request('screen')}catch(e){}
  }catch(e){$('err').textContent='The camera did not start. Allow camera and microphone for this page in your browser settings, then tap the button again. ('+e.name+')'}
 }
 $('enable').onclick=enable;
+function meter(){try{const ac=new (window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(stream).connect(an);const b=new Float32Array(an.fftSize),bar=document.querySelector('#lvl i');
+ (function loop(){an.getFloatTimeDomainData(b);let m=0;for(const v of b)m=Math.max(m,Math.abs(v));const db=20*Math.log10(m+1e-6);const w=Math.max(0,Math.min(100,(db+50)*2));bar.style.width=w+'%';bar.style.background=db<-30?'#ff9f0a':'#34c759';requestAnimationFrame(loop)})()}catch(e){}}
 function pickMime(){for(const m of['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'])if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m;return ''}
 go.onclick=()=>{if(!stream)return;if(recording){stopRec();return}
  if(running)scroll(false);reset();$('practice').textContent='Practice';
