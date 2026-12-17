@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<title>5MWD Camera Teleprompter</title>
+<style>
+:root{--bg:#000;--ink:#fff;--acc:#ffc42e;--dim:#9aa0a6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;overscroll-behavior:none}
+#cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:.55}
+#shade{position:fixed;left:0;right:0;top:0;height:46vh;background:linear-gradient(#000 0%,rgba(0,0,0,.85) 75%,rgba(0,0,0,0));pointer-events:none}
+#box{position:fixed;left:0;right:0;top:env(safe-area-inset-top);height:40vh;overflow:hidden;padding:0 7vw;-webkit-mask-image:linear-gradient(transparent 0,#000 12%,#000 85%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 12%,#000 85%,transparent 100%)}
+#text{padding:14vh 0 40vh;font-size:var(--fs,28px);line-height:1.35;font-weight:600;text-align:center;will-change:transform}
+#text p{margin:0 0 .7em}
+#text .cue{font-size:.5em;color:var(--acc);font-weight:800;letter-spacing:.03em;margin:1.2em 0 .3em}
+#text .pause{display:block;color:var(--dim);font-size:.6em;margin:.1em 0 .6em}
+#text .kid{color:var(--dim);font-style:italic}
+#text b{color:#fff;font-weight:800}
+#eye{position:fixed;top:calc(env(safe-area-inset-top) + 4px);left:50%;transform:translateX(-50%);font-size:11px;color:var(--acc);font-weight:700;letter-spacing:.05em;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:99px;pointer-events:none}
+#count{position:fixed;inset:0;display:none;place-items:center;font-size:34vmin;font-weight:800;color:var(--acc);background:rgba(0,0,0,.35)}
+#rec{position:fixed;top:calc(env(safe-area-inset-top) + 4px);right:12px;display:none;align-items:center;gap:6px;font:700 13px system-ui;background:rgba(0,0,0,.6);padding:4px 9px;border-radius:99px}
+#rec i{width:10px;height:10px;border-radius:50%;background:#ff3b30;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.25}}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.85) 35%);display:flex;flex-direction:column;gap:10px;align-items:center}
+.row{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%}
+button{font:700 15px system-ui;min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff}
+button[aria-pressed=true]{background:#fff;color:#000}
+#go{width:76px;height:76px;border-radius:50%;background:#ff3b30;border:5px solid #fff;padding:0;font-size:13px}
+#go.on{border-radius:18px;width:64px;height:64px;margin:6px}
+label{display:flex;align-items:center;gap:6px;font-size:12px;color:#ddd}
+input[type=range]{width:110px;accent-color:var(--acc)}
+#start,#done{position:fixed;inset:0;background:#0b0b0c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+#start h1{font-size:22px;margin:0}
+#start p,#done p{color:#ccc;font-size:15px;line-height:1.5;margin:0;max-width:420px}
+.big{background:var(--acc);color:#000;font-size:17px;padding:0 26px;min-height:54px;border-radius:14px}
+#done{display:none}
+#done video{width:min(70vw,320px);aspect-ratio:9/16;border-radius:14px;background:#222;object-fit:cover}
+#err{color:#ff8a80;font-size:14px;max-width:420px}
+</style>
+</head>
+<body>
+<video id="cam" playsinline muted autoplay></video>
+<div id="shade"></div>
+<div id="box"><div id="text"></div></div>
+<div id="eye">▲ LOOK HERE · CAMERA ▲</div>
+<div id="rec"><i></i><span id="t">0:00</span></div>
+<div id="count"></div>
+
+<div id="bar">
+  <div class="row" id="pick">
+    <button class="v" data-v="1" aria-pressed="true">V1</button>
+    <button class="v" data-v="2" aria-pressed="false">V2</button>
+    <button class="v" data-v="3" aria-pressed="false">V3</button>
+    <button id="practice">Practice</button>
+  </div>
+  <div class="row">
+    <label>Speed <input id="speed" type="range" min="10" max="90" value="34"></label>
+    <label>Size <input id="size" type="range" min="20" max="44" value="28"></label>
+  </div>
+  <button id="go" aria-label="Record">REC</button>
+</div>
+
+<div id="start">
+  <h1>5MWD Camera Teleprompter</h1>
+  <p>Your words scroll at the <b>top of the screen, right under the front camera</b>, so your eyes stay on the lens while you record.</p>
+  <p>Hold the phone upright at eye level (a stand or a stack of books helps), in good window light.</p>
+  <button class="big" id="enable">Turn on camera</button>
+  <div id="err"></div>
+</div>
+
+<div id="done">
+  <video id="play" playsinline controls></video>
+  <p id="saveNote">Happy with it? Save it to your phone, then send it to Claude for editing.</p>
+  <div class="row">
+    <button class="big" id="save">Save video</button>
+    <button id="again">Retake</button>
+  </div>
+</div>
+
+<script>
+const SCRIPTS={
+1:`<div class="cue">V1 · HOOK · eyes on the lens</div>
+<p><b>Forty years from now, your child will start a story with… "My daddy used to…"</b></p>
+<span class="pause">— pause —</span>
+<div class="cue">YOUR MEMORY · slower, warm</div>
+<p>When I say that about my own father, I remember <b>[your real memory]</b>.</p>
+<p>Not what he bought. <b>What he did.</b></p>
+<div class="cue">THE TURN · lean in</div>
+<p>Your child is collecting those stories right now.</p>
+<p>Not only from the big days. From the small ones.</p>
+<p>The question you answered.</p><p>The story you told.</p><p>The prayer you prayed over them.</p>
+<span class="pause">— pause —</span>
+<div class="cue">CLOSE · soft, then smile</div>
+<p>Give them gifts. Give them the best you can.</p>
+<p><b>And give them moments with Daddy they can carry for a lifetime.</b></p>
+<p>Five Minutes with Daddy. Little moments. Lasting memories.</p>`,
+2:`<div class="cue">V2 · SKIT · putting keys down</div>
+<p>"How was school?"</p><p class="kid">CHILD: "Fine."</p>
+<p>"What did you learn?"</p><p class="kid">CHILD: "Nothing."</p>
+<span class="pause">— beat · turn to camera, smile —</span>
+<div class="cue">TO CAMERA · playful</div>
+<p><b>Sound familiar?</b></p>
+<p>It's not the child. <b>It's the question.</b></p>
+<div class="cue">THE THREE QUESTIONS · one at a time</div>
+<p>Try these tonight:</p>
+<p><b>"What made you laugh today?"</b></p>
+<p><b>"If you were the teacher, what would you change?"</b></p>
+<p><b>"Who needed a friend today?"</b></p>
+<span class="pause">— pause —</span>
+<p>Different question. Different child.</p>
+<div class="cue">CLOSE · warm</div>
+<p>Every week, Five Minutes with Daddy gives you a Bible story and three questions like these.</p>
+<p><b>You just bring yourself.</b></p>`,
+3:`<div class="cue">V3 · HOOK · a gentle riddle</div>
+<p><b>You came home at 7.</b></p><p><b>When did you arrive?</b></p>
+<span class="pause">— pause —</span>
+<div class="cue">THE REALITY · honest, no blame</div>
+<p>Sometimes the body walks in… and the day walks in with it.</p>
+<p>The emails. The calls. The bills.</p>
+<div class="cue">THE ARRIVAL · slower, warmer</div>
+<p>And then there's the moment you really arrive.</p>
+<p><b>Phone down. Eyes up.</b></p>
+<p>"Come, tell me about your day."</p>
+<span class="pause">— pause —</span>
+<p><b>That's the moment they remember.</b></p>
+<div class="cue">CLOSE · smile</div>
+<p>Five minutes. Phone down. Eyes on your child.</p>
+<p>This is Five Minutes with Daddy.</p>`};
+const $=id=>document.getElementById(id);
+const cam=$('cam'),txt=$('text'),box=$('box'),go=$('go'),sp=$('speed'),sz=$('size');
+const st=(k,v)=>{try{localStorage.setItem('cp_'+k,v)}catch(e){}},ld=k=>{try{return localStorage.getItem('cp_'+k)}catch(e){return null}};
+let stream,rec,chunks=[],blob,mime='',vid=ld('vid')||'1',y=0,running=false,recording=false,last=0,t0=0,wake;
+if(ld('speed'))sp.value=ld('speed');if(ld('size'))sz.value=ld('size');
+const setSize=()=>{txt.style.setProperty('--fs',sz.value+'px');st('size',sz.value)};setSize();
+sz.oninput=setSize;sp.oninput=()=>st('speed',sp.value);
+function pick(v){vid=v;st('vid',v);txt.innerHTML=SCRIPTS[v];document.querySelectorAll('.v').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));reset()}
+function reset(){y=0;txt.style.transform='translateY(0)'}
+document.querySelectorAll('.v').forEach(b=>b.onclick=()=>{if(!recording)pick(b.dataset.v)});
+pick(vid);
+function tick(t){if(!running)return;if(last){y+=sp.value*(t-last)/1000;const max=txt.scrollHeight-box.clientHeight*0.35;if(y>=max){y=max}txt.style.transform=`translateY(${-y}px)`}last=t;
+ if(recording){const s=Math.floor((Date.now()-t0)/1000);$('t').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+ requestAnimationFrame(tick)}
+function countdown(cb){let n=3;const c=$('count');c.style.display='grid';c.textContent=n;const iv=setInterval(()=>{n--;if(n>0)c.textContent=n;else{clearInterval(iv);c.style.display='none';cb()}},800)}
+function scroll(on){running=on;last=0;if(on)requestAnimationFrame(tick)}
+$('practice').onclick=()=>{if(recording)return;if(running){scroll(false);$('practice').textContent='Practice'}else{reset();countdown(()=>{scroll(true);$('practice').textContent='Stop'})}};
+// tap the words to pause / resume scrolling
+box.style.pointerEvents='auto';box.onclick=()=>{if(y>0||running)scroll(!running)};
+async function enable(){
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true},video:{facingMode:'user',width:{ideal:1080},height:{ideal:1920},aspectRatio:{ideal:9/16},frameRate:{ideal:30}}});
+  cam.srcObject=stream;$('start').style.display='none';
+  try{wake=await navigator.wakeLock.request('screen')}catch(e){}
+ }catch(e){$('err').textContent='The camera did not start. Allow camera and microphone for this page in your browser settings, then tap the button again. ('+e.name+')'}
+}
+$('enable').onclick=enable;
+function pickMime(){for(const m of['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'])if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m;return ''}
+go.onclick=()=>{if(!stream)return;if(recording){stopRec();return}
+ if(running)scroll(false);reset();$('practice').textContent='Practice';
+ countdown(()=>{mime=pickMime();chunks=[];rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:8000000}:{});
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=finish;rec.start(1000);
+  recording=true;t0=Date.now();go.classList.add('on');go.textContent='STOP';$('rec').style.display='flex';$('pick').style.visibility='hidden';scroll(true)})};
+function stopRec(){recording=false;scroll(false);rec.stop();go.classList.remove('on');go.textContent='REC';$('rec').style.display='none';$('pick').style.visibility='visible'}
+function finish(){blob=new Blob(chunks,{type:(mime||'video/webm').split(';')[0]});const p=$('play');p.src=URL.createObjectURL(blob);$('done').style.display='flex'}
+const fname=()=>{const ext=blob.type.includes('mp4')?'mp4':'webm';const d=new Date();return `5MWD-V${vid}-${d.getHours()}${String(d.getMinutes()).padStart(2,'0')}.${ext}`};
+$('save').onclick=async()=>{const f=new File([blob],fname(),{type:blob.type});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:f.name});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;document.body.appendChild(a);a.click();a.remove();
+ $('saveNote').textContent='Downloaded as '+f.name+'. Check your Downloads or Files app.'};
+$('again').onclick=()=>{$('done').style.display='none';$('play').pause();reset()};
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&stream&&!wake){try{wake=await navigator.wakeLock.request('screen')}catch(e){}}});
+</script>
+</body>
+</html>
